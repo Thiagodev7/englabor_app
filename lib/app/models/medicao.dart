@@ -35,9 +35,16 @@ class Medicao {
   final double? desvio;
   final String? observacao;
 
-  // Foto (base64 ou URL)
+  // Foto/assinatura
   final String? foto_base64;
   final String? assinaturaBase64;
+
+  // ===== Protetor Auditivo (NOVO) =====
+  final String? protetorEquipamento;
+  final String? protetorCa;
+  final String? protetorFabricante;
+  final DateTime? protetorValidade;
+  final String? protetorSituacao;
 
   Medicao({
     this.id,
@@ -65,6 +72,11 @@ class Medicao {
     this.observacao,
     this.foto_base64,
     this.assinaturaBase64,
+    this.protetorEquipamento,
+    this.protetorCa,
+    this.protetorFabricante,
+    this.protetorValidade,
+    this.protetorSituacao,
   });
 
   factory Medicao.fromJson(Map<String, dynamic> j) {
@@ -95,15 +107,23 @@ class Medicao {
       return double.tryParse(v.toString());
     }
 
+    DateTime? parseDate(dynamic v) {
+      if (v == null) return null;
+      if (v is String && v.isNotEmpty) {
+        try {
+          return DateTime.parse(v);
+        } catch (_) {}
+      }
+      return null;
+    }
+
     return Medicao(
       id:                   j['id'] as int?,
       funcionarioId:        j['funcionario_id'] as int,
       equipamentoId:        j['equipamento_id'] as int?,
       avaliadorId:          j['avaliador_id'] as int,
       status:               j['status'] as String,
-      dataMedicao:          j['data_medicao'] != null
-                              ? DateTime.parse(j['data_medicao'] as String)
-                              : null,
+      dataMedicao:          j['data_medicao'] != null ? DateTime.parse(j['data_medicao'] as String) : null,
       horaInicio:           j['hora_inicio'] as String?,
       horaFim:              j['hora_fim'] as String?,
       tempoMostragem:       parseInterval(j['tempo_mostragem'], includeSeconds: true),
@@ -123,6 +143,12 @@ class Medicao {
       observacao:           j['observacao'] as String?,
       foto_base64:          j['foto_base64'] as String?,
       assinaturaBase64:     j['assinatura_base64'] as String?,
+
+      protetorEquipamento:  j['protetor_equipamento'] as String?,
+      protetorCa:           j['protetor_ca'] as String?,
+      protetorFabricante:   j['protetor_fabricante'] as String?,
+      protetorValidade:     parseDate(j['protetor_validade']),
+      protetorSituacao:     j['protetor_situacao'] as String?,
     );
   }
 
@@ -131,9 +157,7 @@ class Medicao {
         'equipamento_id':            equipamentoId,
         'avaliador_id':              avaliadorId,
         'status':                    status,
-        'data_medicao':              dataMedicao != null
-                                        ? dataMedicao!.toIso8601String().split('T').first
-                                        : null,
+        'data_medicao':              dataMedicao != null ? dataMedicao!.toIso8601String().split('T').first : null,
         'hora_inicio':               horaInicio,
         'hora_fim':                  horaFim,
         'tempo_mostragem':           tempoMostragem,
@@ -153,5 +177,12 @@ class Medicao {
         'observacao':                observacao,
         'foto_base64':               foto_base64,
         'assinatura_base64':         assinaturaBase64,
+
+        // Protetor (opcional; back trata quando não tiver colunas)
+        'protetor_equipamento':      protetorEquipamento,
+        'protetor_ca':               protetorCa,
+        'protetor_fabricante':       protetorFabricante,
+        'protetor_validade':         protetorValidade != null ? protetorValidade!.toIso8601String().split('T').first : null,
+        'protetor_situacao':         protetorSituacao,
       };
 }

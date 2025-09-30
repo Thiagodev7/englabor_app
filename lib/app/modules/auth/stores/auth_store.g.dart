@@ -71,6 +71,22 @@ mixin _$AuthStore on _AuthStoreBase, Store {
     });
   }
 
+  late final _$rememberMeAtom =
+      Atom(name: '_AuthStoreBase.rememberMe', context: context);
+
+  @override
+  bool get rememberMe {
+    _$rememberMeAtom.reportRead();
+    return super.rememberMe;
+  }
+
+  @override
+  set rememberMe(bool value) {
+    _$rememberMeAtom.reportWrite(value, super.rememberMe, () {
+      super.rememberMe = value;
+    });
+  }
+
   late final _$loadingAtom =
       Atom(name: '_AuthStoreBase.loading', context: context);
 
@@ -111,6 +127,28 @@ mixin _$AuthStore on _AuthStoreBase, Store {
     return _$loginAsyncAction.run(() => super.login(idf, pwd));
   }
 
+  late final _$logoutAsyncAction =
+      AsyncAction('_AuthStoreBase.logout', context: context);
+
+  @override
+  Future<void> logout() {
+    return _$logoutAsyncAction.run(() => super.logout());
+  }
+
+  late final _$_AuthStoreBaseActionController =
+      ActionController(name: '_AuthStoreBase', context: context);
+
+  @override
+  void setRememberMe(bool v) {
+    final _$actionInfo = _$_AuthStoreBaseActionController.startAction(
+        name: '_AuthStoreBase.setRememberMe');
+    try {
+      return super.setRememberMe(v);
+    } finally {
+      _$_AuthStoreBaseActionController.endAction(_$actionInfo);
+    }
+  }
+
   @override
   String toString() {
     return '''
@@ -118,6 +156,7 @@ user: ${user},
 token: ${token},
 identifier: ${identifier},
 password: ${password},
+rememberMe: ${rememberMe},
 loading: ${loading},
 errorMessage: ${errorMessage}
     ''';

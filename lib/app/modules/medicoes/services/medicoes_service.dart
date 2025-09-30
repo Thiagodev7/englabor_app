@@ -1,5 +1,3 @@
-// lib/app/modules/medicoes/services/medicoes_service.dart
-
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import '../../../utils/env.dart';
@@ -59,31 +57,30 @@ class MedicoesService {
   }
 
   Future<List<Map<String, dynamic>>> listByFuncionario(int funcId) async {
-  final resp = await http.get(
-    Uri.parse('$_base/funcionario/$funcId'),
-    headers: {'x-api-key': Env.API_TOKEN},
-  );
-  final body = jsonDecode(resp.body) as Map<String, dynamic>;
+    final resp = await http.get(
+      Uri.parse('$_base/funcionario/$funcId'),
+      headers: {'x-api-key': Env.API_TOKEN},
+    );
+    final body = jsonDecode(resp.body) as Map<String, dynamic>;
 
-
-  if (resp.statusCode == 200 && body['success'] == false
-      && (body['message'] as String).contains('Nenhuma medição encontrada')) {
-    return [];
-  }
-
-  if (resp.statusCode != 200 || body['success'] != true) {
-    final msg = body['message'] as String? ?? 'Erro ${resp.statusCode}';
-    List<FieldError>? fieldErrors;
-    if (body.containsKey('errors')) {
-      fieldErrors = (body['errors'] as List)
-        .map((e) => FieldError.fromJson(e as Map<String, dynamic>))
-        .toList();
+    if (resp.statusCode == 200 && body['success'] == false
+        && (body['message'] as String).contains('Nenhuma medição encontrada')) {
+      return [];
     }
-    throw ApiException(msg, fieldErrors);
-  }
 
-  final data = body['data'];
-  if (data == null) return [];
-  return [data as Map<String, dynamic>];
-}
+    if (resp.statusCode != 200 || body['success'] != true) {
+      final msg = body['message'] as String? ?? 'Erro ${resp.statusCode}';
+      List<FieldError>? fieldErrors;
+      if (body.containsKey('errors')) {
+        fieldErrors = (body['errors'] as List)
+            .map((e) => FieldError.fromJson(e as Map<String, dynamic>))
+            .toList();
+      }
+      throw ApiException(msg, fieldErrors);
+    }
+
+    final data = body['data'];
+    if (data == null) return [];
+    return [data as Map<String, dynamic>];
+  }
 }

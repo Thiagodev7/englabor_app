@@ -1,5 +1,3 @@
-// lib/app/modules/medicoes/stores/medicoes_store.dart
-
 import 'dart:convert';
 import 'dart:typed_data';
 import 'package:englabor_app/app/models/medicao.dart';
@@ -123,14 +121,24 @@ abstract class _MedicoesStore with Store {
   @observable
   TimeOfDay? finalPausa;
 
-  // --- novo campo de foto ---
+  // --- Protetor Auditivo (NOVO) ---
   @observable
-  String? foto; // base64 ou URL
+  TextEditingController protetorEquipCtrl = TextEditingController();
+  @observable
+  TextEditingController protetorCaCtrl = TextEditingController();
+  @observable
+  TextEditingController protetorFabricanteCtrl = TextEditingController();
+  @observable
+  DateTime? protetorValidade;
+  @observable
+  String? protetorSituacao;
 
+  // --- foto/assinatura ---
+  @observable
+  String? foto; // base64
   @observable
   Uint8List? assinaturaBytes;
 
-    
   final SignatureController assinaturaCtrl = SignatureController(
     penStrokeWidth: 2,
     penColor: Colors.black,
@@ -148,7 +156,7 @@ abstract class _MedicoesStore with Store {
   @action
   void setFoto(String b64) => foto = b64;
 
-  // --- carregamento de equipamentos ---
+  // --- equipamentos ---
   @action
   Future<void> loadEquipamentos() async {
     loading = true;
@@ -163,7 +171,7 @@ abstract class _MedicoesStore with Store {
     }
   }
 
-  // --- inicializa a edição/criação de medição para um funcionário ---
+  // --- inicialização/edição ---
   @action
   Future<void> initMedicao(int funcId) async {
     loading = true;
@@ -172,28 +180,42 @@ abstract class _MedicoesStore with Store {
       final meds = await _medService.listByFuncionario(funcId);
       if (meds.isNotEmpty) {
         currentMedicao = Medicao.fromJson(meds.first);
-        // popula campos
-        equipamentoId = currentMedicao!.equipamentoId;
-        dataMedicao = currentMedicao!.dataMedicao;
-        horaInicio = _parseTime(currentMedicao!.horaInicio);
-        horaFim = _parseTime(currentMedicao!.horaFim);
+
+        equipamentoId        = currentMedicao!.equipamentoId;
+        dataMedicao          = currentMedicao!.dataMedicao;
+        horaInicio           = _parseTime(currentMedicao!.horaInicio);
+        horaFim              = _parseTime(currentMedicao!.horaFim);
         horaCalibracaoInicio = _parseTime(currentMedicao!.horaCalibracaoInicio);
-        horaCalibracaoFim = _parseTime(currentMedicao!.horaCalibracaoFim);
+        horaCalibracaoFim    = _parseTime(currentMedicao!.horaCalibracaoFim);
+
         tempoMostragemCtrl.text = currentMedicao!.tempoMostragem ?? '';
-        nenQ5Ctrl.text = currentMedicao!.nenQ5?.toString() ?? '';
-        lavgQ5Ctrl.text = currentMedicao!.lavgQ5?.toString() ?? '';
-        nenQ3Ctrl.text = currentMedicao!.nenQ3?.toString() ?? '';
-        lavgQ3Ctrl.text = currentMedicao!.lavgQ3?.toString() ?? '';
-        calibInicialCtrl.text =
-            currentMedicao!.calibracaoInicial?.toString() ?? '';
-        calibFinalCtrl.text = currentMedicao!.calibracaoFinal?.toString() ?? '';
-        desvioCtrl.text = currentMedicao!.desvio?.toString() ?? '';
-        tempoPausaCtrl.text = currentMedicao!.tempoPausa ?? '';
-        inicioPausa = _parseTime(currentMedicao!.inicioPausa);
-        finalPausa = _parseTime(currentMedicao!.finalPausa);
-        jornadaCtrl.text = currentMedicao!.jornadaTrabalho ?? '';
-        obsCtrl.text = currentMedicao!.observacao ?? '';
+        nenQ5Ctrl.text          = currentMedicao!.nenQ5?.toString() ?? '';
+        lavgQ5Ctrl.text         = currentMedicao!.lavgQ5?.toString() ?? '';
+        nenQ3Ctrl.text          = currentMedicao!.nenQ3?.toString() ?? '';
+        lavgQ3Ctrl.text         = currentMedicao!.lavgQ3?.toString() ?? '';
+        calibInicialCtrl.text   = currentMedicao!.calibracaoInicial?.toString() ?? '';
+        calibFinalCtrl.text     = currentMedicao!.calibracaoFinal?.toString() ?? '';
+        desvioCtrl.text         = currentMedicao!.desvio?.toString() ?? '';
+
+        tempoPausaCtrl.text     = currentMedicao!.tempoPausa ?? '';
+        inicioPausa             = _parseTime(currentMedicao!.inicioPausa);
+        finalPausa              = _parseTime(currentMedicao!.finalPausa);
+
+        jornadaCtrl.text        = currentMedicao!.jornadaTrabalho ?? '';
+        obsCtrl.text            = currentMedicao!.observacao ?? '';
+
+        // Protetor (se vier do back; se não vier, fica vazio)
+        protetorEquipCtrl.text      = currentMedicao!.protetorEquipamento ?? '';
+        protetorCaCtrl.text         = currentMedicao!.protetorCa ?? '';
+        protetorFabricanteCtrl.text = currentMedicao!.protetorFabricante ?? '';
+        protetorValidade            = currentMedicao!.protetorValidade;
+        protetorSituacao            = currentMedicao!.protetorSituacao;
+
         foto = currentMedicao!.foto_base64;
+
+        // recalcula se necessário
+        _updateTempoPausa();
+        _updateTempoMostragem();
       } else {
         currentMedicao = null;
       }
@@ -204,10 +226,14 @@ abstract class _MedicoesStore with Store {
     }
   }
 
+  // ===== Helpers de parsing =====
   TimeOfDay? _parseTime(String? s) {
     if (s == null) return null;
-    final parts = s.split(':').map(int.parse).toList();
-    return TimeOfDay(hour: parts[0], minute: parts[1]);
+    final parts = s.split(':');
+    if (parts.length < 2) return null;
+    final h = int.tryParse(parts[0]) ?? 0;
+    final m = int.tryParse(parts[1]) ?? 0;
+    return TimeOfDay(hour: h, minute: m);
   }
 
   String? _formatTime(TimeOfDay? t) {
@@ -217,23 +243,110 @@ abstract class _MedicoesStore with Store {
     return '$h:$m:00';
   }
 
-  // setters para horários
+  /// Aceita "87,5", "87.5", "1.234,56", "1,234.56" etc.
+  double? _parseFlexibleDouble(String? raw) {
+    if (raw == null) return null;
+    var t = raw.trim();
+    if (t.isEmpty) return null;
+
+    // mantém dígitos, vírgula, ponto e sinal
+    t = t.replaceAll(RegExp(r'[^\d,.\-]'), '');
+
+    final lastComma = t.lastIndexOf(',');
+    final lastDot   = t.lastIndexOf('.');
+
+    if (lastComma != -1 && lastDot != -1) {
+      // há os dois -> o ÚLTIMO é o separador decimal
+      if (lastComma > lastDot) {
+        // vírgula = decimal; remove pontos (milhar) e troca vírgula por ponto
+        t = t.replaceAll('.', '');
+        t = t.replaceAll(',', '.');
+      } else {
+        // ponto = decimal; remove vírgulas (milhar)
+        t = t.replaceAll(',', '');
+      }
+    } else if (lastComma != -1) {
+      // só vírgula -> vira ponto
+      t = t.replaceAll(',', '.');
+    } else {
+      // só ponto -> ok
+    }
+
+    return double.tryParse(t);
+  }
+
+  String _formatDuration(Duration d, {bool includeSeconds = true}) {
+    int seconds = d.inSeconds;
+    if (seconds < 0) seconds = 0;
+
+    final h = (seconds ~/ 3600).toString().padLeft(2, '0');
+    final m = ((seconds % 3600) ~/ 60).toString().padLeft(2, '0');
+    final s = (seconds % 60).toString().padLeft(2, '0');
+    return includeSeconds ? '$h:$m:$s' : '$h:$m';
+  }
+
+  Duration _diff(TimeOfDay a, TimeOfDay b) {
+    int ma = a.hour * 60 + a.minute;
+    int mb = b.hour * 60 + b.minute;
+    int diff = mb - ma;
+    if (diff < 0) diff += 24 * 60; // cruza meia-noite (fallback)
+    return Duration(minutes: diff);
+  }
+
+  // setters para horários (atualizam tempos derivados)
   @action
-  void setHoraInicio(TimeOfDay t) => horaInicio = t;
+  void setHoraInicio(TimeOfDay t) {
+    horaInicio = t;
+    _updateTempoMostragem();
+  }
+
   @action
-  void setHoraFim(TimeOfDay t) => horaFim = t;
+  void setHoraFim(TimeOfDay t) {
+    horaFim = t;
+    _updateTempoMostragem();
+  }
+
   @action
-  void setInicioPausa(TimeOfDay t) => inicioPausa = t;
+  void setInicioPausa(TimeOfDay t) {
+    inicioPausa = t;
+    _updateTempoPausa();
+    _updateTempoMostragem();
+  }
+
   @action
-  void setFinalPausa(TimeOfDay t) => finalPausa = t;
+  void setFinalPausa(TimeOfDay t) {
+    finalPausa = t;
+    _updateTempoPausa();
+    _updateTempoMostragem();
+  }
+
   @action
   void setHoraCalibracaoInicio(TimeOfDay t) => horaCalibracaoInicio = t;
+
   @action
   void setHoraCalibracaoFim(TimeOfDay t) => horaCalibracaoFim = t;
 
-  // cálculo de pausa e mostragem (idem ao anterior)
-  void _updateTempoPausa() {/* ... */}
-  void _updateTempoMostragem() {/* ... */}
+  // cálculo de pausa e mostragem
+  void _updateTempoPausa() {
+    if (inicioPausa != null && finalPausa != null) {
+      final d = _diff(inicioPausa!, finalPausa!);
+      tempoPausaCtrl.text = _formatDuration(d, includeSeconds: false);
+    } else {
+      tempoPausaCtrl.text = '';
+    }
+  }
+
+  void _updateTempoMostragem() {
+    if (horaInicio != null && horaFim != null) {
+      var total = _diff(horaInicio!, horaFim!);
+      if (inicioPausa != null && finalPausa != null) {
+        total -= _diff(inicioPausa!, finalPausa!);
+      }
+      tempoMostragemCtrl.text = _formatDuration(total, includeSeconds: true);
+    } else {
+      tempoMostragemCtrl.text = '';
+    }
+  }
 
   // --- submete criação/atualização ---
   @action
@@ -251,29 +364,34 @@ abstract class _MedicoesStore with Store {
       dataMedicao: dataMedicao,
       horaInicio: _formatTime(horaInicio),
       horaFim: _formatTime(horaFim),
-      tempoMostragem: tempoMostragemCtrl.text,
-      tempoPausa: tempoPausaCtrl.text,
+      tempoMostragem: tempoMostragemCtrl.text.isNotEmpty ? tempoMostragemCtrl.text : null,
+      tempoPausa: tempoPausaCtrl.text.isNotEmpty ? tempoPausaCtrl.text : null,
       jornadaTrabalho: jornadaCtrl.text.isNotEmpty ? jornadaCtrl.text : null,
-      nenQ5: nenQ5Ctrl.text.isNotEmpty ? double.parse(nenQ5Ctrl.text) : null,
-      lavgQ5: lavgQ5Ctrl.text.isNotEmpty ? double.parse(lavgQ5Ctrl.text) : null,
-      nenQ3: nenQ3Ctrl.text.isNotEmpty ? double.parse(nenQ3Ctrl.text) : null,
-      lavgQ3: lavgQ3Ctrl.text.isNotEmpty ? double.parse(lavgQ3Ctrl.text) : null,
-      calibracaoInicial: calibInicialCtrl.text.isNotEmpty
-          ? double.parse(calibInicialCtrl.text)
-          : null,
-      calibracaoFinal: calibFinalCtrl.text.isNotEmpty
-          ? double.parse(calibFinalCtrl.text)
-          : null,
+
+      // ======= aqui usamos o parser flexível =======
+      nenQ5:            nenQ5Ctrl.text.isNotEmpty ? _parseFlexibleDouble(nenQ5Ctrl.text) : null,
+      lavgQ5:           lavgQ5Ctrl.text.isNotEmpty ? _parseFlexibleDouble(lavgQ5Ctrl.text) : null,
+      nenQ3:            nenQ3Ctrl.text.isNotEmpty ? _parseFlexibleDouble(nenQ3Ctrl.text) : null,
+      lavgQ3:           lavgQ3Ctrl.text.isNotEmpty ? _parseFlexibleDouble(lavgQ3Ctrl.text) : null,
+      calibracaoInicial:calibInicialCtrl.text.isNotEmpty ? _parseFlexibleDouble(calibInicialCtrl.text) : null,
+      calibracaoFinal:  calibFinalCtrl.text.isNotEmpty ? _parseFlexibleDouble(calibFinalCtrl.text)   : null,
+      desvio:           desvioCtrl.text.isNotEmpty ? _parseFlexibleDouble(desvioCtrl.text)           : null,
+      // =============================================
+
       horaCalibracaoInicio: _formatTime(horaCalibracaoInicio),
-      horaCalibracaoFim: _formatTime(horaCalibracaoFim),
-      desvio: desvioCtrl.text.isNotEmpty ? double.parse(desvioCtrl.text) : null,
+      horaCalibracaoFim:    _formatTime(horaCalibracaoFim),
       inicioPausa: _formatTime(inicioPausa),
-      finalPausa: _formatTime(finalPausa),
-      observacao: obsCtrl.text.isNotEmpty ? obsCtrl.text : null,
+      finalPausa:  _formatTime(finalPausa),
+      observacao:  obsCtrl.text.isNotEmpty ? obsCtrl.text : null,
       foto_base64: foto,
-      assinaturaBase64: assinaturaBytes != null
-      ? base64Encode(assinaturaBytes!)
-      : null,
+      assinaturaBase64: assinaturaBytes != null ? base64Encode(assinaturaBytes!) : null,
+
+      // Protetor (opcionais; back tratará compat)
+      protetorEquipamento:   protetorEquipCtrl.text.isNotEmpty ? protetorEquipCtrl.text : null,
+      protetorCa:            protetorCaCtrl.text.isNotEmpty ? protetorCaCtrl.text : null,
+      protetorFabricante:    protetorFabricanteCtrl.text.isNotEmpty ? protetorFabricanteCtrl.text : null,
+      protetorValidade:      protetorValidade,
+      protetorSituacao:      protetorSituacao,
     ).toJson();
 
     try {
@@ -282,7 +400,6 @@ abstract class _MedicoesStore with Store {
       } else {
         await _medService.update(currentMedicao!.id!, dto);
       }
-      // após sucesso, recarrega lista de funcionários da empresa atual
       if (selectedEmpresaId != null) {
         await selectEmpresa(selectedEmpresaId!);
       }
@@ -296,56 +413,63 @@ abstract class _MedicoesStore with Store {
     }
   }
 
-@action
-void resetForm() {
-  // 1) Dispose dos controllers que *podem* ser reatribuídos
-  for (final ctrl in [
-    tempoMostragemCtrl,
-    nenQ5Ctrl,
-    lavgQ5Ctrl,
-    nenQ3Ctrl,
-    lavgQ3Ctrl,
-    calibInicialCtrl,
-    calibFinalCtrl,
-    desvioCtrl,
-    tempoPausaCtrl,
-    jornadaCtrl,
-    obsCtrl,
-  ]) {
-    ctrl.dispose();
+  @action
+  void resetForm() {
+    // dispose antigos
+    for (final ctrl in [
+      tempoMostragemCtrl,
+      nenQ5Ctrl,
+      lavgQ5Ctrl,
+      nenQ3Ctrl,
+      lavgQ3Ctrl,
+      calibInicialCtrl,
+      calibFinalCtrl,
+      desvioCtrl,
+      tempoPausaCtrl,
+      jornadaCtrl,
+      obsCtrl,
+      protetorEquipCtrl,
+      protetorCaCtrl,
+      protetorFabricanteCtrl,
+    ]) {
+      ctrl.dispose();
+    }
+
+    // recria
+    tempoMostragemCtrl     = TextEditingController();
+    nenQ5Ctrl              = TextEditingController();
+    lavgQ5Ctrl             = TextEditingController();
+    nenQ3Ctrl              = TextEditingController();
+    lavgQ3Ctrl             = TextEditingController();
+    calibInicialCtrl       = TextEditingController();
+    calibFinalCtrl         = TextEditingController();
+    desvioCtrl             = TextEditingController();
+    tempoPausaCtrl         = TextEditingController();
+    jornadaCtrl            = TextEditingController();
+    obsCtrl                = TextEditingController();
+
+    protetorEquipCtrl      = TextEditingController();
+    protetorCaCtrl         = TextEditingController();
+    protetorFabricanteCtrl = TextEditingController();
+    protetorValidade       = null;
+    protetorSituacao       = null;
+
+    assinaturaCtrl.clear();
+    assinaturaBytes        = null;
+
+    equipamentoId           = null;
+    dataMedicao             = null;
+    horaInicio              = null;
+    horaFim                 = null;
+    inicioPausa             = null;
+    finalPausa              = null;
+    horaCalibracaoInicio    = null;
+    horaCalibracaoFim       = null;
+    foto                    = null;
+    currentMedicao          = null;
+    fieldErrors             = null;
+    error                   = null;
   }
-
-  // 2) Recriação desses mesmos controllers
-  tempoMostragemCtrl = TextEditingController();
-  nenQ5Ctrl          = TextEditingController();
-  lavgQ5Ctrl         = TextEditingController();
-  nenQ3Ctrl          = TextEditingController();
-  lavgQ3Ctrl         = TextEditingController();
-  calibInicialCtrl   = TextEditingController();
-  calibFinalCtrl     = TextEditingController();
-  desvioCtrl         = TextEditingController();
-  tempoPausaCtrl     = TextEditingController();
-  jornadaCtrl        = TextEditingController();
-  obsCtrl            = TextEditingController();
-
-  //3) Limpeza especial do assinaturaCtrl, que é final
-  assinaturaCtrl.clear();
-  assinaturaBytes = null;
-
-  // 4) Zerar variáveis de estado
-  equipamentoId           = null;
-  dataMedicao             = null;
-  horaInicio              = null;
-  horaFim                 = null;
-  inicioPausa             = null;
-  finalPausa              = null;
-  horaCalibracaoInicio    = null;
-  horaCalibracaoFim       = null;
-  foto                    = null;
-  currentMedicao          = null;
-  fieldErrors             = null;
-  error                   = null;
-}
 
   void disposeForm() {
     tempoMostragemCtrl.dispose();
@@ -359,5 +483,9 @@ void resetForm() {
     tempoPausaCtrl.dispose();
     jornadaCtrl.dispose();
     obsCtrl.dispose();
+
+    protetorEquipCtrl.dispose();
+    protetorCaCtrl.dispose();
+    protetorFabricanteCtrl.dispose();
   }
 }

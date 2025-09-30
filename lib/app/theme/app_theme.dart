@@ -1,73 +1,84 @@
+
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class AppTheme {
   static const Color primary    = Color(0xFF00A859);
-  static const Color accent     = Color(0xFF4CAF50);
-  static const Color scaffoldBg = Color(0xFFF5F5F5);
+  static const Color secondary  = Color(0xFF4CAF50);
+  static const Color surface    = Color(0xFFFFFFFF);
+  static const Color scaffoldBg = Color(0xFFF7F7FA);
   static const Color error      = Color(0xFFE53935);
 
-  static final ThemeData lightTheme = ThemeData(
-    useMaterial3: true,               
-    primaryColor: primary,
-    scaffoldBackgroundColor: scaffoldBg,
+  static const double radius = 16;
 
-    colorScheme: ColorScheme.light(
+  static ThemeData lightTheme = ThemeData(
+    useMaterial3: true,
+    colorScheme: ColorScheme.fromSeed(
+      seedColor: primary,
       primary: primary,
-      secondary: accent,
+      secondary: secondary,
+      surface: surface,
       background: scaffoldBg,
       error: error,
+      brightness: Brightness.light,
     ),
-
-    textTheme: GoogleFonts.robotoTextTheme().copyWith(
-      titleLarge: GoogleFonts.roboto(
-        fontSize: 28,
-        fontWeight: FontWeight.bold,
-        color: primary,
-      ),
-      titleMedium: GoogleFonts.roboto(
-        fontSize: 16,
-        fontWeight: FontWeight.w500,
-        color: Colors.black87,
-      ),
-      bodyMedium: GoogleFonts.roboto(
-        fontSize: 14,
-        color: Colors.black87,
-      ),
-      labelLarge: GoogleFonts.roboto(
-        fontSize: 18,
-        fontWeight: FontWeight.w600,
-        color: Colors.white,
-      ),
+    scaffoldBackgroundColor: scaffoldBg,
+    textTheme: GoogleFonts.interTextTheme().copyWith(
+      displayLarge: GoogleFonts.inter(fontWeight: FontWeight.w700),
+      displayMedium: GoogleFonts.inter(fontWeight: FontWeight.w700),
+      titleLarge: GoogleFonts.inter(fontWeight: FontWeight.w600),
+      titleMedium: GoogleFonts.inter(fontWeight: FontWeight.w600),
+      bodyLarge: GoogleFonts.inter(fontSize: 16),
+      bodyMedium: GoogleFonts.inter(fontSize: 14),
+      labelLarge: GoogleFonts.inter(fontWeight: FontWeight.w600),
     ),
-
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: Colors.white,
-      contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 20),
-      hintStyle: TextStyle(
-        color: Colors.grey[500],
-        fontFamily: GoogleFonts.roboto().fontFamily,
-      ),
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(8),
-        borderSide: BorderSide.none,
+        borderRadius: BorderRadius.circular(radius),
+        borderSide: const BorderSide(color: Color(0xFFE6E8EF)),
       ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(radius),
+        borderSide: const BorderSide(color: Color(0xFFE6E8EF)),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(radius),
+        borderSide: BorderSide(color: primary, width: 1.5),
+      ),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
     ),
-
+    cardTheme: CardTheme(
+      elevation: 0,
+      surfaceTintColor: Colors.transparent,
+      color: Colors.white,
+      margin: EdgeInsets.zero,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radius)),
+    ),
+    dialogTheme: DialogTheme(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radius)),
+    ),
+    visualDensity: VisualDensity.standard,
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
-        backgroundColor: primary,
-        foregroundColor: Colors.white,
-        padding: const EdgeInsets.symmetric(vertical: 16),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-        textStyle: GoogleFonts.roboto(
-          fontSize: 18,
-          fontWeight: FontWeight.w600,
-        ),
+        elevation: 0,
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radius)),
       ),
     ),
-
-    // errorColor removido, usamos colorScheme.error
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: OutlinedButton.styleFrom(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radius)),
+      ),
+    ),
+    listTileTheme: ListTileThemeData(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radius)),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+    ),
   );
+
+  static const double pageMaxWidth = 1100;
+  static const EdgeInsets pagePadding = EdgeInsets.symmetric(horizontal: 20, vertical: 16);
 }

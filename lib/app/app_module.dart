@@ -1,5 +1,6 @@
 // lib/app/app_module.dart
 
+import 'package:englabor_app/app/modules/admin/admin_module.dart';
 import 'package:englabor_app/app/modules/equipamentos/equipamentos_module.dart';
 import 'package:englabor_app/app/modules/funcionarios/funcionarios_module.dart';
 import 'package:flutter_modular/flutter_modular.dart';
@@ -29,5 +30,6 @@ class AppModule extends Module {
     ModuleRoute('/funcionarios', module: FuncionariosModule()),
     ModuleRoute('/equipamentos', module: EquipamentosModule()),
     ModuleRoute('/medicoes', module: MedicoesModule()),
+    ModuleRoute('/admin', module: AdminModule()),
   ];
 }
