@@ -359,7 +359,7 @@ abstract class _MedicoesStore with Store {
       id: currentMedicao?.id,
       funcionarioId: funcId,
       equipamentoId: equipamentoId,
-      avaliadorId: Modular.get<AuthStore>().user!.id,
+      avaliadorId: 12,
       status: status,
       dataMedicao: dataMedicao,
       horaInicio: _formatTime(horaInicio),

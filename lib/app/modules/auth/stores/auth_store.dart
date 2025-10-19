@@ -1,3 +1,4 @@
+// lib/app/modules/auth/stores/auth_store.dart
 import 'dart:convert';
 import 'package:mobx/mobx.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -17,20 +18,57 @@ abstract class _AuthStoreBase with Store {
     _loadPrefs();
   }
 
-  // ========= SharedPreferences =========
+  // ------------ STATE ------------
+  @observable
+  String identifier = '';
+
+  @observable
+  String password = '';
+
+  @observable
+  bool rememberMe = true;
+
+  @observable
+  bool loading = false;
+
+  @observable
+  String? errorMessage;
+
+  @observable
+  String? token;
+
+  @observable
+  User? user;
+
+  @observable
+  bool isOnline = true;
+
+  // ------------ PERSISTÊNCIA ------------
   static const _kRememberKey   = 'auth.remember';
   static const _kIdentifierKey = 'auth.identifier';
   static const _kPasswordKey   = 'auth.password';
+  static const _kTokenKey      = 'auth.token';
+  static const _kUserKey       = 'auth.user';
+
   SharedPreferences? _prefs;
 
   Future<void> _loadPrefs() async {
     _prefs = await SharedPreferences.getInstance();
-    rememberMe = _prefs!.getBool(_kRememberKey) ?? false;
+    rememberMe = _prefs!.getBool(_kRememberKey) ?? true;
     identifier = _prefs!.getString(_kIdentifierKey) ?? '';
     password   = rememberMe ? (_prefs!.getString(_kPasswordKey) ?? '') : '';
+
+    final t = _prefs!.getString(_kTokenKey);
+    final u = _prefs!.getString(_kUserKey);
+    if (t != null && t.isNotEmpty) token = t;
+    if (u != null && u.isNotEmpty) {
+      try {
+        user = User.fromJson(jsonDecode(u) as Map<String, dynamic>);
+      } catch (_) {}
+    }
   }
 
-  Future<void> _persistFields() async {
+  Future<void> _persist() async {
     if (_prefs == null) _prefs = await SharedPreferences.getInstance();
     await _prefs!.setBool(_kRememberKey, rememberMe);
     await _prefs!.setString(_kIdentifierKey, identifier);
@@ -39,78 +77,94 @@ abstract class _AuthStoreBase with Store {
     } else {
       await _prefs!.remove(_kPasswordKey);
     }
-  }
-
-  // ========= Estado =========
-  @observable
-  User? user;
-
-  @observable
-  String? token;
-
-  @observable
-  String identifier = '';
-
-  @observable
-  String password = '';
-
-  @observable
-  bool rememberMe = false;
-
-  @action
-  void setRememberMe(bool v) {
-    rememberMe = v;
-    _persistFields();
-  }
-
-  @observable
-  bool loading = false;
-
-  @observable
-  String? errorMessage;
-
-  // fila offline
-  ObservableList<Map<String, String>> queue = ObservableList();
-  final Connectivity _connectivity = Connectivity();
-
-  void _initConnectivity() {
-    _connectivity.onConnectivityChanged.listen((status) {
-      if (status != ConnectivityResult.none) _flushQueue();
-    });
-  }
-
-  Future<void> _flushQueue() async {
-    for (var creds in List.of(queue)) {
-      try {
-        await login(creds['identifier']!, creds['password']!);
-        queue.remove(creds);
-      } catch (_) {}
+    if (token != null && token!.isNotEmpty) {
+      await _prefs!.setString(_kTokenKey, token!);
+    } else {
+      await _prefs!.remove(_kTokenKey);
+    }
+    if (user != null) {
+      await _prefs!.setString(_kUserKey, jsonEncode(user!.toJson()));
+    } else {
+      await _prefs!.remove(_kUserKey);
     }
   }
 
+  // ------------ CONECTIVIDADE ------------
+  final Connectivity _connectivity = Connectivity();
+
+  void _initConnectivity() {
+    _connectivity.checkConnectivity().then((c) {
+      isOnline = c != ConnectivityResult.none;
+    });
+    _connectivity.onConnectivityChanged.listen((c) {
+      isOnline = c != ConnectivityResult.none;
+    });
+  }
+
+  // ------------ SETTERS (para compatibilidade com a sua UI) ------------
   @action
-  Future<bool> login(String idf, String pwd) async {
-    loading = true;
+  void setRememberMe(bool v) {
+    rememberMe = v;
+    // já persiste a preferência de lembrar ou não
+    _persist();
+  }
+
+  @action
+  void setIdentifier(String v) {
+    identifier = v;
+  }
+
+  @action
+  void setPassword(String v) {
+    password = v;
+  }
+
+  // ------------ AÇÕES ------------
+  /// Login online (com fallback offline se já houver sessão válida).
+  /// Funciona tanto `login()` (usa campos do store) quanto `login(idf, pwd)`.
+  @action
+  Future<bool> login([String? idf, String? pwd]) async {
     errorMessage = null;
+
+    // Usa parâmetros se vierem, senão usa o estado atual do store
+    final useIdentifier = (idf ?? identifier).trim();
+    final usePassword   = (pwd ?? password);
+
+    // Se estiver offline e já logado antes com as mesmas credenciais,
+    // permite entrar para modo offline.
+    final conn = await _connectivity.checkConnectivity();
+    final offline = conn == ConnectivityResult.none;
+    if (offline) {
+      final canReuseSession = token != null &&
+          token!.isNotEmpty &&
+          identifier.trim() == useIdentifier.trim() &&
+          (!rememberMe || password.isEmpty || password == usePassword);
+      if (canReuseSession) {
+        return true;
+      } else {
+        errorMessage =
+            'Sem conexão. Faça login online pelo menos uma vez neste dispositivo.';
+        return false;
+      }
+    }
+
+    // Online: chama a API
+    loading = true;
     try {
-      final res = await _service.login(idf, pwd);
+      final res = await _service.login(useIdentifier, usePassword);
       token = res['token'] as String;
-      user  = User.fromJson(res['user'] as Map<String, dynamic>);
+      user  = User.fromJson((res['user'] as Map<String, dynamic>));
 
       // atualiza campos do store e persiste
-      identifier = idf;
-      password   = pwd;
-      await _persistFields();
+      identifier = useIdentifier;
+      password   = usePassword;
+      await _persist();
 
       loading = false;
       return true;
     } catch (e) {
       loading = false;
       errorMessage = e.toString().replaceFirst('Exception: ', '');
-
-      if (await _connectivity.checkConnectivity() == ConnectivityResult.none) {
-        queue.add({'identifier': idf, 'password': pwd});
-      }
       return false;
     }
   }
@@ -122,6 +176,6 @@ abstract class _AuthStoreBase with Store {
     if (!rememberMe) {
       password = '';
     }
-    await _persistFields();
+    await _persist();
   }
 }

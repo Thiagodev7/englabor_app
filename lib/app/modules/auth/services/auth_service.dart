@@ -6,35 +6,41 @@ import '../../../utils/env.dart';
 
 class AuthService {
   final String _baseUrl = Env.API_URL;
-  final String _token   = Env.API_TOKEN;
+  final String _apiKey  = Env.API_TOKEN;
 
-  /// Retorna mapa com 'token' e 'user' em caso de sucesso,
-  /// ou lança Exception com a mensagem do servidor.
+  /// POST /api/v1/login -> { success, data: { token, user } }
+  /// Retorna: { 'token': String, 'user': Map<String, dynamic> }
   Future<Map<String, dynamic>> login(String identifier, String password) async {
-    final url  = Uri.parse('$_baseUrl/api/v1/login');
+    final url = Uri.parse('$_baseUrl/api/v1/login');
+
     final resp = await http.post(
       url,
       headers: {
         'Content-Type': 'application/json',
-        'x-api-key': _token,
+        'x-api-key': _apiKey, // <- importante: backend valida este header
       },
       body: jsonEncode({
         'identifier': identifier,
-        'password':   password,
+        'password': password,
       }),
     );
 
-    final body = jsonDecode(resp.body) as Map<String, dynamic>;
+    Map<String, dynamic> body;
+    try {
+      body = jsonDecode(resp.body) as Map<String, dynamic>;
+    } catch (_) {
+      throw Exception('Resposta inválida do servidor');
+    }
 
     if (resp.statusCode == 200 && body['success'] == true) {
-      final data = body['data'] as Map<String, dynamic>;
-      return {
-        'token': data['token'] as String,
-        'user':  data['user']  as Map<String, dynamic>,
-      };
+      final data = (body['data'] ?? {}) as Map<String, dynamic>;
+      final token = data['token'] as String? ?? '';
+      final user  = (data['user']  ?? {}) as Map<String, dynamic>;
+      if (token.isEmpty) throw Exception('Token ausente na resposta.');
+      return {'token': token, 'user': user};
     } else {
-      // no erro, a API envia { success: false, message: '...' }
-      final msg = body['message'] as String? ?? 'Erro desconhecido';
+      final msg = body['message'] as String? ??
+          'Falha no login (${resp.statusCode})';
       throw Exception(msg);
     }
   }

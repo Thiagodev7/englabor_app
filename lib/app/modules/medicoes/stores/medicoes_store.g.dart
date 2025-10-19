@@ -441,6 +441,87 @@ mixin _$MedicoesStore on _MedicoesStore, Store {
     });
   }
 
+  late final _$protetorEquipCtrlAtom =
+      Atom(name: '_MedicoesStore.protetorEquipCtrl', context: context);
+
+  @override
+  TextEditingController get protetorEquipCtrl {
+    _$protetorEquipCtrlAtom.reportRead();
+    return super.protetorEquipCtrl;
+  }
+
+  @override
+  set protetorEquipCtrl(TextEditingController value) {
+    _$protetorEquipCtrlAtom.reportWrite(value, super.protetorEquipCtrl, () {
+      super.protetorEquipCtrl = value;
+    });
+  }
+
+  late final _$protetorCaCtrlAtom =
+      Atom(name: '_MedicoesStore.protetorCaCtrl', context: context);
+
+  @override
+  TextEditingController get protetorCaCtrl {
+    _$protetorCaCtrlAtom.reportRead();
+    return super.protetorCaCtrl;
+  }
+
+  @override
+  set protetorCaCtrl(TextEditingController value) {
+    _$protetorCaCtrlAtom.reportWrite(value, super.protetorCaCtrl, () {
+      super.protetorCaCtrl = value;
+    });
+  }
+
+  late final _$protetorFabricanteCtrlAtom =
+      Atom(name: '_MedicoesStore.protetorFabricanteCtrl', context: context);
+
+  @override
+  TextEditingController get protetorFabricanteCtrl {
+    _$protetorFabricanteCtrlAtom.reportRead();
+    return super.protetorFabricanteCtrl;
+  }
+
+  @override
+  set protetorFabricanteCtrl(TextEditingController value) {
+    _$protetorFabricanteCtrlAtom
+        .reportWrite(value, super.protetorFabricanteCtrl, () {
+      super.protetorFabricanteCtrl = value;
+    });
+  }
+
+  late final _$protetorValidadeAtom =
+      Atom(name: '_MedicoesStore.protetorValidade', context: context);
+
+  @override
+  DateTime? get protetorValidade {
+    _$protetorValidadeAtom.reportRead();
+    return super.protetorValidade;
+  }
+
+  @override
+  set protetorValidade(DateTime? value) {
+    _$protetorValidadeAtom.reportWrite(value, super.protetorValidade, () {
+      super.protetorValidade = value;
+    });
+  }
+
+  late final _$protetorSituacaoAtom =
+      Atom(name: '_MedicoesStore.protetorSituacao', context: context);
+
+  @override
+  String? get protetorSituacao {
+    _$protetorSituacaoAtom.reportRead();
+    return super.protetorSituacao;
+  }
+
+  @override
+  set protetorSituacao(String? value) {
+    _$protetorSituacaoAtom.reportWrite(value, super.protetorSituacao, () {
+      super.protetorSituacao = value;
+    });
+  }
+
   late final _$fotoAtom = Atom(name: '_MedicoesStore.foto', context: context);
 
   @override
@@ -641,6 +722,11 @@ jornadaCtrl: ${jornadaCtrl},
 obsCtrl: ${obsCtrl},
 inicioPausa: ${inicioPausa},
 finalPausa: ${finalPausa},
+protetorEquipCtrl: ${protetorEquipCtrl},
+protetorCaCtrl: ${protetorCaCtrl},
+protetorFabricanteCtrl: ${protetorFabricanteCtrl},
+protetorValidade: ${protetorValidade},
+protetorSituacao: ${protetorSituacao},
 foto: ${foto},
 assinaturaBytes: ${assinaturaBytes}
     ''';
