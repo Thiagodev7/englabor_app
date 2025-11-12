@@ -27,7 +27,7 @@ class MedicoesRepository {
   Stream<List<MedicaoRow>> watchAll() => dao.watchAll();
 
   // Cria/Atualiza local + enqueue outbox
-  Future<void> createOrUpdate(Map<String, dynamic> json) async {
+  Future<String> createOrUpdate(Map<String, dynamic> json) async {
     final String id =
         (json['client_id'] as String?) ?? (json['id'] as String?) ?? const Uuid().v4();
     final int version = (json['version'] as int?) ?? 0;
@@ -79,6 +79,8 @@ class MedicoesRepository {
             mode: InsertMode.insertOrIgnore,
           );
     });
+
+    return id;
   }
 
   Future<void> delete(String id) async {
@@ -227,6 +229,21 @@ class MedicoesRepository {
     });
   }
 
+  Future<List<Map<String, dynamic>>> listByFuncionario(int funcionarioId) async {
+    final rows = await dao.listByFuncionario('$funcionarioId');
+    return rows.map(_rowToJson).toList();
+  }
+
+  Stream<List<Map<String, dynamic>>> watchByFuncionario(int funcionarioId) {
+    return dao.watchByFuncionario('$funcionarioId').map((rows) => rows.map(_rowToJson).toList());
+  }
+
+  Future<Map<String, dynamic>?> latestByFuncionario(int funcionarioId) async {
+    final row = await dao.findLatestByFuncionario('$funcionarioId');
+    if (row == null) return null;
+    return _rowToJson(row);
+  }
+
   // Utils
   DateTime? _parseDate(dynamic v) {
     if (v == null) return null;
@@ -237,5 +254,25 @@ class MedicoesRepository {
     } catch (_) {
       return null;
     }
+  }
+
+  Map<String, dynamic> _rowToJson(MedicaoRow row) {
+    final dynamic decoded = row.payloadJson.isNotEmpty ? jsonDecode(row.payloadJson) : null;
+    final Map<String, dynamic> data =
+        (decoded is Map ? decoded : <String, dynamic>{}).cast<String, dynamic>();
+    data['client_id'] ??= row.id;
+    data['version'] ??= row.version;
+    data['funcionario_id'] ??= int.tryParse(row.funcionarioId);
+    data['equipamento_id'] ??= int.tryParse(row.equipamentoId);
+    data['data_medicao'] ??= row.dataMedicao?.toIso8601String();
+    data['updated_at'] ??= row.updatedAt.toIso8601String();
+    if (row.deletedAt != null) {
+      data['deleted_at'] = row.deletedAt!.toIso8601String();
+    }
+    data['local_created_at'] = row.localCreatedAt.toIso8601String();
+    data['local_updated_at'] = row.localUpdatedAt.toIso8601String();
+    data['dirty'] = row.dirty;
+    data['dirty_op'] = row.dirtyOp;
+    return data;
   }
 }

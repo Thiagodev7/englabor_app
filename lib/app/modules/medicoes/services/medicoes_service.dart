@@ -1,86 +1,45 @@
-import 'dart:convert';
-import 'package:http/http.dart' as http;
-import '../../../utils/env.dart';
-import '../../../utils/api_exception.dart';
+import '../../../data/repository/medicoes_repository.dart';
+import '../../../sync/sync_engine.dart';
 
 class MedicoesService {
-  final _base = '${Env.API_URL}/api/v1/medicoes';
+  final MedicoesRepository _repo;
+  final SyncEngine _syncEngine;
 
-  Future<Map<String, dynamic>> create(Map<String, dynamic> dto) async {
-    final resp = await http.post(
-      Uri.parse(_base),
-      headers: {
-        'Content-Type': 'application/json',
-        'x-api-key': Env.API_TOKEN,
-      },
-      body: jsonEncode(dto),
-    );
+  MedicoesService(this._repo, this._syncEngine);
 
-    final body = jsonDecode(resp.body) as Map<String, dynamic>;
-    if (resp.statusCode != 200 || body['success'] != true) {
-      final msg = body['message'] as String? ?? 'Erro ${resp.statusCode}';
-      List<FieldError>? fieldErrors;
-      if (body.containsKey('errors')) {
-        fieldErrors = (body['errors'] as List)
-            .map((e) => FieldError.fromJson(e as Map<String, dynamic>))
-            .toList();
-      }
-      throw ApiException(msg, fieldErrors);
-    }
-
-    return body['data'] as Map<String, dynamic>;
+  Future<String> create(Map<String, dynamic> dto) async {
+    final payload = Map<String, dynamic>.from(dto);
+    final id = await _repo.createOrUpdate(payload);
+    await _trySync();
+    return id;
   }
 
-  Future<Map<String, dynamic>> update(int id, Map<String, dynamic> dto) async {
-    final resp = await http.put(
-      Uri.parse('$_base/$id'),
-      headers: {
-        'Content-Type': 'application/json',
-        'x-api-key': Env.API_TOKEN,
-      },
-      body: jsonEncode(dto),
-    );
-
-    final body = jsonDecode(resp.body) as Map<String, dynamic>;
-    if (resp.statusCode != 200 || body['success'] != true) {
-      final msg = body['message'] as String? ?? 'Erro ${resp.statusCode}';
-      List<FieldError>? fieldErrors;
-      if (body.containsKey('errors')) {
-        fieldErrors = (body['errors'] as List)
-            .map((e) => FieldError.fromJson(e as Map<String, dynamic>))
-            .toList();
-      }
-      throw ApiException(msg, fieldErrors);
-    }
-
-    return body['data'] as Map<String, dynamic>;
+  Future<String> update(String clientId, Map<String, dynamic> dto) async {
+    final payload = Map<String, dynamic>.from(dto)..['client_id'] = clientId;
+    final id = await _repo.createOrUpdate(payload);
+    await _trySync();
+    return id;
   }
 
-  Future<List<Map<String, dynamic>>> listByFuncionario(int funcId) async {
-    final resp = await http.get(
-      Uri.parse('$_base/funcionario/$funcId'),
-      headers: {'x-api-key': Env.API_TOKEN},
-    );
-    final body = jsonDecode(resp.body) as Map<String, dynamic>;
+  Future<List<Map<String, dynamic>>> listByFuncionario(int funcId) {
+    return _repo.listByFuncionario(funcId);
+  }
 
-    if (resp.statusCode == 200 && body['success'] == false
-        && (body['message'] as String).contains('Nenhuma medição encontrada')) {
-      return [];
+  Stream<List<Map<String, dynamic>>> watchByFuncionario(int funcId) {
+    return _repo.watchByFuncionario(funcId);
+  }
+
+  Future<Map<String, dynamic>?> latestByFuncionario(int funcId) {
+    return _repo.latestByFuncionario(funcId);
+  }
+
+  Future<void> triggerSync() => _trySync();
+
+  Future<void> _trySync() async {
+    try {
+      await _syncEngine.syncNow();
+    } catch (_) {
+      // Ignora erros de sincronização imediata; o mecanismo de background tentará novamente.
     }
-
-    if (resp.statusCode != 200 || body['success'] != true) {
-      final msg = body['message'] as String? ?? 'Erro ${resp.statusCode}';
-      List<FieldError>? fieldErrors;
-      if (body.containsKey('errors')) {
-        fieldErrors = (body['errors'] as List)
-            .map((e) => FieldError.fromJson(e as Map<String, dynamic>))
-            .toList();
-      }
-      throw ApiException(msg, fieldErrors);
-    }
-
-    final data = body['data'];
-    if (data == null) return [];
-    return [data as Map<String, dynamic>];
   }
 }

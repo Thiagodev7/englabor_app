@@ -29,7 +29,7 @@ abstract class _MedicoesStoreOffline with Store {
     });
   }
 
-  Future<void> save(Map<String, dynamic> json) => _repo.createOrUpdate(json);
+  Future<String> save(Map<String, dynamic> json) => _repo.createOrUpdate(json);
   Future<void> remove(String id) => _repo.delete(id);
 
   void dispose() => _sub?.cancel();

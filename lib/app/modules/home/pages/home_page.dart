@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_modular/flutter_modular.dart';
 import '../../../theme/app_theme.dart';
 import '../../auth/stores/auth_store.dart';
+import '../../../sync/sync_boot.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({Key? key}) : super(key: key);
@@ -15,6 +16,7 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    SyncBoot.ensureStarted();
     final auth = Modular.get<AuthStore>();
     final rawName = _extractUserName(auth.user);
     final firstName = _firstName(rawName);

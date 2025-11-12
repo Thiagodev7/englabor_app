@@ -78,6 +78,8 @@ abstract class _MedicoesStore with Store {
   List<FieldError>? fieldErrors;
   @observable
   Medicao? currentMedicao;
+  @observable
+  String? currentClientId;
 
   // --- campos do formulário ---
   @observable
@@ -179,7 +181,10 @@ abstract class _MedicoesStore with Store {
     try {
       final meds = await _medService.listByFuncionario(funcId);
       if (meds.isNotEmpty) {
-        currentMedicao = Medicao.fromJson(meds.first);
+        final data = meds.first;
+        currentClientId = data['client_id']?.toString();
+        currentMedicao = Medicao.fromJson(data);
+        currentClientId ??= currentMedicao!.clientId;
 
         equipamentoId        = currentMedicao!.equipamentoId;
         dataMedicao          = currentMedicao!.dataMedicao;
@@ -218,6 +223,7 @@ abstract class _MedicoesStore with Store {
         _updateTempoMostragem();
       } else {
         currentMedicao = null;
+        currentClientId = null;
       }
     } catch (e) {
       error = e.toString();
@@ -357,6 +363,7 @@ abstract class _MedicoesStore with Store {
 
     final dto = Medicao(
       id: currentMedicao?.id,
+      clientId: currentClientId,
       funcionarioId: funcId,
       equipamentoId: equipamentoId,
       avaliadorId: 12,
@@ -395,11 +402,13 @@ abstract class _MedicoesStore with Store {
     ).toJson();
 
     try {
-      if (currentMedicao == null) {
-        await _medService.create(dto);
+      if (currentClientId == null) {
+        currentClientId = await _medService.create(dto);
       } else {
-        await _medService.update(currentMedicao!.id!, dto);
+        currentClientId = await _medService.update(currentClientId!, dto);
       }
+
+      await initMedicao(funcId);
       if (selectedEmpresaId != null) {
         await selectEmpresa(selectedEmpresaId!);
       }
@@ -467,6 +476,7 @@ abstract class _MedicoesStore with Store {
     horaCalibracaoFim       = null;
     foto                    = null;
     currentMedicao          = null;
+    currentClientId         = null;
     fieldErrors             = null;
     error                   = null;
   }

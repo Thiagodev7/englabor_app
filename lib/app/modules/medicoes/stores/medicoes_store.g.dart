@@ -136,6 +136,22 @@ mixin _$MedicoesStore on _MedicoesStore, Store {
     });
   }
 
+  late final _$currentClientIdAtom =
+      Atom(name: '_MedicoesStore.currentClientId', context: context);
+
+  @override
+  String? get currentClientId {
+    _$currentClientIdAtom.reportRead();
+    return super.currentClientId;
+  }
+
+  @override
+  set currentClientId(String? value) {
+    _$currentClientIdAtom.reportWrite(value, super.currentClientId, () {
+      super.currentClientId = value;
+    });
+  }
+
   late final _$equipamentoIdAtom =
       Atom(name: '_MedicoesStore.equipamentoId', context: context);
 

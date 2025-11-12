@@ -19,6 +19,32 @@ class MedicoesDao extends DatabaseAccessor<AppDatabase>
     return q;
   }
 
+  Stream<List<MedicaoRow>> watchByFuncionario(String funcionarioId) {
+    final q = (select(medicoes)
+          ..where((t) =>
+              t.deletedAt.isNull() & t.funcionarioId.equals(funcionarioId))
+          ..orderBy([(t) => OrderingTerm.desc(t.updatedAt)]))
+        .watch();
+    return q;
+  }
+
+  Future<List<MedicaoRow>> listByFuncionario(String funcionarioId) {
+    final q = (select(medicoes)
+          ..where((t) =>
+              t.deletedAt.isNull() & t.funcionarioId.equals(funcionarioId))
+          ..orderBy([(t) => OrderingTerm.desc(t.updatedAt)]));
+    return q.get();
+  }
+
+  Future<MedicaoRow?> findLatestByFuncionario(String funcionarioId) {
+    final q = (select(medicoes)
+          ..where((t) =>
+              t.deletedAt.isNull() & t.funcionarioId.equals(funcionarioId))
+          ..orderBy([(t) => OrderingTerm.desc(t.updatedAt)])
+          ..limit(1));
+    return q.getSingleOrNull();
+  }
+
   // Upsert local com opção de marcar como sujo (dirty)
   Future<void> upsertLocal(MedicoesCompanion data,
       {bool markDirty = false}) async {

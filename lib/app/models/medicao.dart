@@ -1,10 +1,12 @@
 class Medicao {
   final int? id;
+  final String? clientId;
   final int funcionarioId;
   final int? equipamentoId;
   final int avaliadorId;
   final String status;
   final DateTime? dataMedicao;
+  final int? version;
 
   // Horários da medição
   final String? horaInicio;
@@ -48,11 +50,13 @@ class Medicao {
 
   Medicao({
     this.id,
+    this.clientId,
     required this.funcionarioId,
     this.equipamentoId,
     required this.avaliadorId,
     required this.status,
     this.dataMedicao,
+    this.version,
     this.horaInicio,
     this.horaFim,
     this.tempoMostragem,
@@ -119,11 +123,13 @@ class Medicao {
 
     return Medicao(
       id:                   j['id'] as int?,
+      clientId:             j['client_id']?.toString(),
       funcionarioId:        j['funcionario_id'] as int,
       equipamentoId:        j['equipamento_id'] as int?,
       avaliadorId:          j['avaliador_id'] as int,
       status:               j['status'] as String,
       dataMedicao:          j['data_medicao'] != null ? DateTime.parse(j['data_medicao'] as String) : null,
+      version:              j['version'] is int ? j['version'] as int : int.tryParse('${j['version']}'),
       horaInicio:           j['hora_inicio'] as String?,
       horaFim:              j['hora_fim'] as String?,
       tempoMostragem:       parseInterval(j['tempo_mostragem'], includeSeconds: true),
@@ -153,6 +159,8 @@ class Medicao {
   }
 
   Map<String, dynamic> toJson() => {
+        if (clientId != null) 'client_id': clientId,
+        if (version != null) 'version': version,
         'funcionario_id':            funcionarioId,
         'equipamento_id':            equipamentoId,
         'avaliador_id':              avaliadorId,

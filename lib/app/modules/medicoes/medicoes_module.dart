@@ -9,6 +9,8 @@ import 'pages/medicao_form_page.dart';
 import '../empresas/services/empresas_service.dart';
 import '../funcionarios/services/funcionarios_service.dart';
 import 'services/medicoes_service.dart';
+import '../../data/repository/medicoes_repository.dart';
+import '../../sync/sync_engine.dart';
 
 class MedicoesModule extends Module {
   @override
@@ -16,7 +18,10 @@ class MedicoesModule extends Module {
         Bind.singleton((i) => EmpresasService()),
         Bind.singleton((i) => FuncionariosService()),
         Bind.singleton((i) => EquipamentosService()),
-        Bind.singleton((i) => MedicoesService()),
+        Bind.singleton((i) => MedicoesService(
+              i<MedicoesRepository>(),
+              i<SyncEngine>(),
+            )),
         Bind.singleton((i) => MedicoesStore(
             i<EmpresasService>(),
             i<FuncionariosService>(),
