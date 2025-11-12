@@ -3,6 +3,1316 @@
 part of 'db.dart';
 
 // ignore_for_file: type=lint
+class $EmpresasTable extends Empresas
+    with TableInfo<$EmpresasTable, EmpresaRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $EmpresasTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+      'id', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _versionMeta =
+      const VerificationMeta('version');
+  @override
+  late final GeneratedColumn<int> version = GeneratedColumn<int>(
+      'version', aliasedName, false,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(0));
+  static const VerificationMeta _nomeMeta = const VerificationMeta('nome');
+  @override
+  late final GeneratedColumn<String> nome = GeneratedColumn<String>(
+      'nome', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _cnpjMeta = const VerificationMeta('cnpj');
+  @override
+  late final GeneratedColumn<String> cnpj = GeneratedColumn<String>(
+      'cnpj', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _payloadJsonMeta =
+      const VerificationMeta('payloadJson');
+  @override
+  late final GeneratedColumn<String> payloadJson = GeneratedColumn<String>(
+      'payload_json', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _updatedAtMeta =
+      const VerificationMeta('updatedAt');
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+      'updated_at', aliasedName, false,
+      type: DriftSqlType.dateTime, requiredDuringInsert: true);
+  static const VerificationMeta _deletedAtMeta =
+      const VerificationMeta('deletedAt');
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+      'deleted_at', aliasedName, true,
+      type: DriftSqlType.dateTime, requiredDuringInsert: false);
+  static const VerificationMeta _dirtyMeta = const VerificationMeta('dirty');
+  @override
+  late final GeneratedColumn<bool> dirty = GeneratedColumn<bool>(
+      'dirty', aliasedName, false,
+      type: DriftSqlType.bool,
+      requiredDuringInsert: false,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('CHECK ("dirty" IN (0, 1))'),
+      defaultValue: const Constant(false));
+  static const VerificationMeta _dirtyOpMeta =
+      const VerificationMeta('dirtyOp');
+  @override
+  late final GeneratedColumn<String> dirtyOp = GeneratedColumn<String>(
+      'dirty_op', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _localCreatedAtMeta =
+      const VerificationMeta('localCreatedAt');
+  @override
+  late final GeneratedColumn<DateTime> localCreatedAt =
+      GeneratedColumn<DateTime>('local_created_at', aliasedName, false,
+          type: DriftSqlType.dateTime,
+          requiredDuringInsert: false,
+          defaultValue: currentDateAndTime);
+  static const VerificationMeta _localUpdatedAtMeta =
+      const VerificationMeta('localUpdatedAt');
+  @override
+  late final GeneratedColumn<DateTime> localUpdatedAt =
+      GeneratedColumn<DateTime>('local_updated_at', aliasedName, false,
+          type: DriftSqlType.dateTime,
+          requiredDuringInsert: false,
+          defaultValue: currentDateAndTime);
+  @override
+  List<GeneratedColumn> get $columns => [
+        id,
+        version,
+        nome,
+        cnpj,
+        payloadJson,
+        updatedAt,
+        deletedAt,
+        dirty,
+        dirtyOp,
+        localCreatedAt,
+        localUpdatedAt
+      ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'empresas';
+  @override
+  VerificationContext validateIntegrity(Insertable<EmpresaRow> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('version')) {
+      context.handle(_versionMeta,
+          version.isAcceptableOrUnknown(data['version']!, _versionMeta));
+    }
+    if (data.containsKey('nome')) {
+      context.handle(
+          _nomeMeta, nome.isAcceptableOrUnknown(data['nome']!, _nomeMeta));
+    } else if (isInserting) {
+      context.missing(_nomeMeta);
+    }
+    if (data.containsKey('cnpj')) {
+      context.handle(
+          _cnpjMeta, cnpj.isAcceptableOrUnknown(data['cnpj']!, _cnpjMeta));
+    }
+    if (data.containsKey('payload_json')) {
+      context.handle(
+          _payloadJsonMeta,
+          payloadJson.isAcceptableOrUnknown(
+              data['payload_json']!, _payloadJsonMeta));
+    } else if (isInserting) {
+      context.missing(_payloadJsonMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(_updatedAtMeta,
+          updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta));
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(_deletedAtMeta,
+          deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta));
+    }
+    if (data.containsKey('dirty')) {
+      context.handle(
+          _dirtyMeta, dirty.isAcceptableOrUnknown(data['dirty']!, _dirtyMeta));
+    }
+    if (data.containsKey('dirty_op')) {
+      context.handle(_dirtyOpMeta,
+          dirtyOp.isAcceptableOrUnknown(data['dirty_op']!, _dirtyOpMeta));
+    }
+    if (data.containsKey('local_created_at')) {
+      context.handle(
+          _localCreatedAtMeta,
+          localCreatedAt.isAcceptableOrUnknown(
+              data['local_created_at']!, _localCreatedAtMeta));
+    }
+    if (data.containsKey('local_updated_at')) {
+      context.handle(
+          _localUpdatedAtMeta,
+          localUpdatedAt.isAcceptableOrUnknown(
+              data['local_updated_at']!, _localUpdatedAtMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  EmpresaRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return EmpresaRow(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      version: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}version'])!,
+      nome: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}nome'])!,
+      cnpj: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}cnpj']),
+      payloadJson: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}payload_json'])!,
+      updatedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}updated_at'])!,
+      deletedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}deleted_at']),
+      dirty: attachedDatabase.typeMapping
+          .read(DriftSqlType.bool, data['${effectivePrefix}dirty'])!,
+      dirtyOp: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}dirty_op']),
+      localCreatedAt: attachedDatabase.typeMapping.read(
+          DriftSqlType.dateTime, data['${effectivePrefix}local_created_at'])!,
+      localUpdatedAt: attachedDatabase.typeMapping.read(
+          DriftSqlType.dateTime, data['${effectivePrefix}local_updated_at'])!,
+    );
+  }
+
+  @override
+  $EmpresasTable createAlias(String alias) {
+    return $EmpresasTable(attachedDatabase, alias);
+  }
+}
+
+class EmpresaRow extends DataClass implements Insertable<EmpresaRow> {
+  final String id;
+  final int version;
+  final String nome;
+  final String? cnpj;
+  final String payloadJson;
+  final DateTime updatedAt;
+  final DateTime? deletedAt;
+  final bool dirty;
+  final String? dirtyOp;
+  final DateTime localCreatedAt;
+  final DateTime localUpdatedAt;
+  const EmpresaRow(
+      {required this.id,
+      required this.version,
+      required this.nome,
+      this.cnpj,
+      required this.payloadJson,
+      required this.updatedAt,
+      this.deletedAt,
+      required this.dirty,
+      this.dirtyOp,
+      required this.localCreatedAt,
+      required this.localUpdatedAt});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['version'] = Variable<int>(version);
+    map['nome'] = Variable<String>(nome);
+    if (!nullToAbsent || cnpj != null) {
+      map['cnpj'] = Variable<String>(cnpj);
+    }
+    map['payload_json'] = Variable<String>(payloadJson);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
+    map['dirty'] = Variable<bool>(dirty);
+    if (!nullToAbsent || dirtyOp != null) {
+      map['dirty_op'] = Variable<String>(dirtyOp);
+    }
+    map['local_created_at'] = Variable<DateTime>(localCreatedAt);
+    map['local_updated_at'] = Variable<DateTime>(localUpdatedAt);
+    return map;
+  }
+
+  EmpresasCompanion toCompanion(bool nullToAbsent) {
+    return EmpresasCompanion(
+      id: Value(id),
+      version: Value(version),
+      nome: Value(nome),
+      cnpj: cnpj == null && nullToAbsent ? const Value.absent() : Value(cnpj),
+      payloadJson: Value(payloadJson),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      dirty: Value(dirty),
+      dirtyOp: dirtyOp == null && nullToAbsent
+          ? const Value.absent()
+          : Value(dirtyOp),
+      localCreatedAt: Value(localCreatedAt),
+      localUpdatedAt: Value(localUpdatedAt),
+    );
+  }
+
+  factory EmpresaRow.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return EmpresaRow(
+      id: serializer.fromJson<String>(json['id']),
+      version: serializer.fromJson<int>(json['version']),
+      nome: serializer.fromJson<String>(json['nome']),
+      cnpj: serializer.fromJson<String?>(json['cnpj']),
+      payloadJson: serializer.fromJson<String>(json['payloadJson']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+      dirty: serializer.fromJson<bool>(json['dirty']),
+      dirtyOp: serializer.fromJson<String?>(json['dirtyOp']),
+      localCreatedAt: serializer.fromJson<DateTime>(json['localCreatedAt']),
+      localUpdatedAt: serializer.fromJson<DateTime>(json['localUpdatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'version': serializer.toJson<int>(version),
+      'nome': serializer.toJson<String>(nome),
+      'cnpj': serializer.toJson<String?>(cnpj),
+      'payloadJson': serializer.toJson<String>(payloadJson),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+      'dirty': serializer.toJson<bool>(dirty),
+      'dirtyOp': serializer.toJson<String?>(dirtyOp),
+      'localCreatedAt': serializer.toJson<DateTime>(localCreatedAt),
+      'localUpdatedAt': serializer.toJson<DateTime>(localUpdatedAt),
+    };
+  }
+
+  EmpresaRow copyWith(
+          {String? id,
+          int? version,
+          String? nome,
+          Value<String?> cnpj = const Value.absent(),
+          String? payloadJson,
+          DateTime? updatedAt,
+          Value<DateTime?> deletedAt = const Value.absent(),
+          bool? dirty,
+          Value<String?> dirtyOp = const Value.absent(),
+          DateTime? localCreatedAt,
+          DateTime? localUpdatedAt}) =>
+      EmpresaRow(
+        id: id ?? this.id,
+        version: version ?? this.version,
+        nome: nome ?? this.nome,
+        cnpj: cnpj.present ? cnpj.value : this.cnpj,
+        payloadJson: payloadJson ?? this.payloadJson,
+        updatedAt: updatedAt ?? this.updatedAt,
+        deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+        dirty: dirty ?? this.dirty,
+        dirtyOp: dirtyOp.present ? dirtyOp.value : this.dirtyOp,
+        localCreatedAt: localCreatedAt ?? this.localCreatedAt,
+        localUpdatedAt: localUpdatedAt ?? this.localUpdatedAt,
+      );
+  EmpresaRow copyWithCompanion(EmpresasCompanion data) {
+    return EmpresaRow(
+      id: data.id.present ? data.id.value : this.id,
+      version: data.version.present ? data.version.value : this.version,
+      nome: data.nome.present ? data.nome.value : this.nome,
+      cnpj: data.cnpj.present ? data.cnpj.value : this.cnpj,
+      payloadJson:
+          data.payloadJson.present ? data.payloadJson.value : this.payloadJson,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      dirty: data.dirty.present ? data.dirty.value : this.dirty,
+      dirtyOp: data.dirtyOp.present ? data.dirtyOp.value : this.dirtyOp,
+      localCreatedAt: data.localCreatedAt.present
+          ? data.localCreatedAt.value
+          : this.localCreatedAt,
+      localUpdatedAt: data.localUpdatedAt.present
+          ? data.localUpdatedAt.value
+          : this.localUpdatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('EmpresaRow(')
+          ..write('id: $id, ')
+          ..write('version: $version, ')
+          ..write('nome: $nome, ')
+          ..write('cnpj: $cnpj, ')
+          ..write('payloadJson: $payloadJson, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('dirty: $dirty, ')
+          ..write('dirtyOp: $dirtyOp, ')
+          ..write('localCreatedAt: $localCreatedAt, ')
+          ..write('localUpdatedAt: $localUpdatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, version, nome, cnpj, payloadJson,
+      updatedAt, deletedAt, dirty, dirtyOp, localCreatedAt, localUpdatedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is EmpresaRow &&
+          other.id == this.id &&
+          other.version == this.version &&
+          other.nome == this.nome &&
+          other.cnpj == this.cnpj &&
+          other.payloadJson == this.payloadJson &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.dirty == this.dirty &&
+          other.dirtyOp == this.dirtyOp &&
+          other.localCreatedAt == this.localCreatedAt &&
+          other.localUpdatedAt == this.localUpdatedAt);
+}
+
+class EmpresasCompanion extends UpdateCompanion<EmpresaRow> {
+  final Value<String> id;
+  final Value<int> version;
+  final Value<String> nome;
+  final Value<String?> cnpj;
+  final Value<String> payloadJson;
+  final Value<DateTime> updatedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<bool> dirty;
+  final Value<String?> dirtyOp;
+  final Value<DateTime> localCreatedAt;
+  final Value<DateTime> localUpdatedAt;
+  final Value<int> rowid;
+  const EmpresasCompanion({
+    this.id = const Value.absent(),
+    this.version = const Value.absent(),
+    this.nome = const Value.absent(),
+    this.cnpj = const Value.absent(),
+    this.payloadJson = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.dirty = const Value.absent(),
+    this.dirtyOp = const Value.absent(),
+    this.localCreatedAt = const Value.absent(),
+    this.localUpdatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  EmpresasCompanion.insert({
+    required String id,
+    this.version = const Value.absent(),
+    required String nome,
+    this.cnpj = const Value.absent(),
+    required String payloadJson,
+    required DateTime updatedAt,
+    this.deletedAt = const Value.absent(),
+    this.dirty = const Value.absent(),
+    this.dirtyOp = const Value.absent(),
+    this.localCreatedAt = const Value.absent(),
+    this.localUpdatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  })  : id = Value(id),
+        nome = Value(nome),
+        payloadJson = Value(payloadJson),
+        updatedAt = Value(updatedAt);
+  static Insertable<EmpresaRow> custom({
+    Expression<String>? id,
+    Expression<int>? version,
+    Expression<String>? nome,
+    Expression<String>? cnpj,
+    Expression<String>? payloadJson,
+    Expression<DateTime>? updatedAt,
+    Expression<DateTime>? deletedAt,
+    Expression<bool>? dirty,
+    Expression<String>? dirtyOp,
+    Expression<DateTime>? localCreatedAt,
+    Expression<DateTime>? localUpdatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (version != null) 'version': version,
+      if (nome != null) 'nome': nome,
+      if (cnpj != null) 'cnpj': cnpj,
+      if (payloadJson != null) 'payload_json': payloadJson,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (dirty != null) 'dirty': dirty,
+      if (dirtyOp != null) 'dirty_op': dirtyOp,
+      if (localCreatedAt != null) 'local_created_at': localCreatedAt,
+      if (localUpdatedAt != null) 'local_updated_at': localUpdatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  EmpresasCompanion copyWith(
+      {Value<String>? id,
+      Value<int>? version,
+      Value<String>? nome,
+      Value<String?>? cnpj,
+      Value<String>? payloadJson,
+      Value<DateTime>? updatedAt,
+      Value<DateTime?>? deletedAt,
+      Value<bool>? dirty,
+      Value<String?>? dirtyOp,
+      Value<DateTime>? localCreatedAt,
+      Value<DateTime>? localUpdatedAt,
+      Value<int>? rowid}) {
+    return EmpresasCompanion(
+      id: id ?? this.id,
+      version: version ?? this.version,
+      nome: nome ?? this.nome,
+      cnpj: cnpj ?? this.cnpj,
+      payloadJson: payloadJson ?? this.payloadJson,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      dirty: dirty ?? this.dirty,
+      dirtyOp: dirtyOp ?? this.dirtyOp,
+      localCreatedAt: localCreatedAt ?? this.localCreatedAt,
+      localUpdatedAt: localUpdatedAt ?? this.localUpdatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (version.present) {
+      map['version'] = Variable<int>(version.value);
+    }
+    if (nome.present) {
+      map['nome'] = Variable<String>(nome.value);
+    }
+    if (cnpj.present) {
+      map['cnpj'] = Variable<String>(cnpj.value);
+    }
+    if (payloadJson.present) {
+      map['payload_json'] = Variable<String>(payloadJson.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
+    if (dirty.present) {
+      map['dirty'] = Variable<bool>(dirty.value);
+    }
+    if (dirtyOp.present) {
+      map['dirty_op'] = Variable<String>(dirtyOp.value);
+    }
+    if (localCreatedAt.present) {
+      map['local_created_at'] = Variable<DateTime>(localCreatedAt.value);
+    }
+    if (localUpdatedAt.present) {
+      map['local_updated_at'] = Variable<DateTime>(localUpdatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('EmpresasCompanion(')
+          ..write('id: $id, ')
+          ..write('version: $version, ')
+          ..write('nome: $nome, ')
+          ..write('cnpj: $cnpj, ')
+          ..write('payloadJson: $payloadJson, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('dirty: $dirty, ')
+          ..write('dirtyOp: $dirtyOp, ')
+          ..write('localCreatedAt: $localCreatedAt, ')
+          ..write('localUpdatedAt: $localUpdatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $FuncionariosTable extends Funcionarios
+    with TableInfo<$FuncionariosTable, FuncionarioRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $FuncionariosTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+      'id', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _versionMeta =
+      const VerificationMeta('version');
+  @override
+  late final GeneratedColumn<int> version = GeneratedColumn<int>(
+      'version', aliasedName, false,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(0));
+  static const VerificationMeta _empresaIdMeta =
+      const VerificationMeta('empresaId');
+  @override
+  late final GeneratedColumn<String> empresaId = GeneratedColumn<String>(
+      'empresa_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('REFERENCES empresas (id)'));
+  static const VerificationMeta _nomeMeta = const VerificationMeta('nome');
+  @override
+  late final GeneratedColumn<String> nome = GeneratedColumn<String>(
+      'nome', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _matriculaMeta =
+      const VerificationMeta('matricula');
+  @override
+  late final GeneratedColumn<String> matricula = GeneratedColumn<String>(
+      'matricula', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _setorMeta = const VerificationMeta('setor');
+  @override
+  late final GeneratedColumn<String> setor = GeneratedColumn<String>(
+      'setor', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _gheMeta = const VerificationMeta('ghe');
+  @override
+  late final GeneratedColumn<String> ghe = GeneratedColumn<String>(
+      'ghe', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _cargoMeta = const VerificationMeta('cargo');
+  @override
+  late final GeneratedColumn<String> cargo = GeneratedColumn<String>(
+      'cargo', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _medicaoStatusMeta =
+      const VerificationMeta('medicaoStatus');
+  @override
+  late final GeneratedColumn<String> medicaoStatus = GeneratedColumn<String>(
+      'medicao_status', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: false,
+      defaultValue: const Constant('NENHUMA'));
+  static const VerificationMeta _payloadJsonMeta =
+      const VerificationMeta('payloadJson');
+  @override
+  late final GeneratedColumn<String> payloadJson = GeneratedColumn<String>(
+      'payload_json', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _updatedAtMeta =
+      const VerificationMeta('updatedAt');
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+      'updated_at', aliasedName, false,
+      type: DriftSqlType.dateTime, requiredDuringInsert: true);
+  static const VerificationMeta _deletedAtMeta =
+      const VerificationMeta('deletedAt');
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+      'deleted_at', aliasedName, true,
+      type: DriftSqlType.dateTime, requiredDuringInsert: false);
+  static const VerificationMeta _dirtyMeta = const VerificationMeta('dirty');
+  @override
+  late final GeneratedColumn<bool> dirty = GeneratedColumn<bool>(
+      'dirty', aliasedName, false,
+      type: DriftSqlType.bool,
+      requiredDuringInsert: false,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('CHECK ("dirty" IN (0, 1))'),
+      defaultValue: const Constant(false));
+  static const VerificationMeta _dirtyOpMeta =
+      const VerificationMeta('dirtyOp');
+  @override
+  late final GeneratedColumn<String> dirtyOp = GeneratedColumn<String>(
+      'dirty_op', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _localCreatedAtMeta =
+      const VerificationMeta('localCreatedAt');
+  @override
+  late final GeneratedColumn<DateTime> localCreatedAt =
+      GeneratedColumn<DateTime>('local_created_at', aliasedName, false,
+          type: DriftSqlType.dateTime,
+          requiredDuringInsert: false,
+          defaultValue: currentDateAndTime);
+  static const VerificationMeta _localUpdatedAtMeta =
+      const VerificationMeta('localUpdatedAt');
+  @override
+  late final GeneratedColumn<DateTime> localUpdatedAt =
+      GeneratedColumn<DateTime>('local_updated_at', aliasedName, false,
+          type: DriftSqlType.dateTime,
+          requiredDuringInsert: false,
+          defaultValue: currentDateAndTime);
+  @override
+  List<GeneratedColumn> get $columns => [
+        id,
+        version,
+        empresaId,
+        nome,
+        matricula,
+        setor,
+        ghe,
+        cargo,
+        medicaoStatus,
+        payloadJson,
+        updatedAt,
+        deletedAt,
+        dirty,
+        dirtyOp,
+        localCreatedAt,
+        localUpdatedAt
+      ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'funcionarios';
+  @override
+  VerificationContext validateIntegrity(Insertable<FuncionarioRow> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('version')) {
+      context.handle(_versionMeta,
+          version.isAcceptableOrUnknown(data['version']!, _versionMeta));
+    }
+    if (data.containsKey('empresa_id')) {
+      context.handle(_empresaIdMeta,
+          empresaId.isAcceptableOrUnknown(data['empresa_id']!, _empresaIdMeta));
+    } else if (isInserting) {
+      context.missing(_empresaIdMeta);
+    }
+    if (data.containsKey('nome')) {
+      context.handle(
+          _nomeMeta, nome.isAcceptableOrUnknown(data['nome']!, _nomeMeta));
+    } else if (isInserting) {
+      context.missing(_nomeMeta);
+    }
+    if (data.containsKey('matricula')) {
+      context.handle(_matriculaMeta,
+          matricula.isAcceptableOrUnknown(data['matricula']!, _matriculaMeta));
+    }
+    if (data.containsKey('setor')) {
+      context.handle(
+          _setorMeta, setor.isAcceptableOrUnknown(data['setor']!, _setorMeta));
+    }
+    if (data.containsKey('ghe')) {
+      context.handle(
+          _gheMeta, ghe.isAcceptableOrUnknown(data['ghe']!, _gheMeta));
+    }
+    if (data.containsKey('cargo')) {
+      context.handle(
+          _cargoMeta, cargo.isAcceptableOrUnknown(data['cargo']!, _cargoMeta));
+    }
+    if (data.containsKey('medicao_status')) {
+      context.handle(
+          _medicaoStatusMeta,
+          medicaoStatus.isAcceptableOrUnknown(
+              data['medicao_status']!, _medicaoStatusMeta));
+    }
+    if (data.containsKey('payload_json')) {
+      context.handle(
+          _payloadJsonMeta,
+          payloadJson.isAcceptableOrUnknown(
+              data['payload_json']!, _payloadJsonMeta));
+    } else if (isInserting) {
+      context.missing(_payloadJsonMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(_updatedAtMeta,
+          updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta));
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(_deletedAtMeta,
+          deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta));
+    }
+    if (data.containsKey('dirty')) {
+      context.handle(
+          _dirtyMeta, dirty.isAcceptableOrUnknown(data['dirty']!, _dirtyMeta));
+    }
+    if (data.containsKey('dirty_op')) {
+      context.handle(_dirtyOpMeta,
+          dirtyOp.isAcceptableOrUnknown(data['dirty_op']!, _dirtyOpMeta));
+    }
+    if (data.containsKey('local_created_at')) {
+      context.handle(
+          _localCreatedAtMeta,
+          localCreatedAt.isAcceptableOrUnknown(
+              data['local_created_at']!, _localCreatedAtMeta));
+    }
+    if (data.containsKey('local_updated_at')) {
+      context.handle(
+          _localUpdatedAtMeta,
+          localUpdatedAt.isAcceptableOrUnknown(
+              data['local_updated_at']!, _localUpdatedAtMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  FuncionarioRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return FuncionarioRow(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      version: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}version'])!,
+      empresaId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}empresa_id'])!,
+      nome: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}nome'])!,
+      matricula: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}matricula']),
+      setor: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}setor']),
+      ghe: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}ghe']),
+      cargo: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}cargo']),
+      medicaoStatus: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}medicao_status'])!,
+      payloadJson: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}payload_json'])!,
+      updatedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}updated_at'])!,
+      deletedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}deleted_at']),
+      dirty: attachedDatabase.typeMapping
+          .read(DriftSqlType.bool, data['${effectivePrefix}dirty'])!,
+      dirtyOp: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}dirty_op']),
+      localCreatedAt: attachedDatabase.typeMapping.read(
+          DriftSqlType.dateTime, data['${effectivePrefix}local_created_at'])!,
+      localUpdatedAt: attachedDatabase.typeMapping.read(
+          DriftSqlType.dateTime, data['${effectivePrefix}local_updated_at'])!,
+    );
+  }
+
+  @override
+  $FuncionariosTable createAlias(String alias) {
+    return $FuncionariosTable(attachedDatabase, alias);
+  }
+}
+
+class FuncionarioRow extends DataClass implements Insertable<FuncionarioRow> {
+  final String id;
+  final int version;
+  final String empresaId;
+  final String nome;
+  final String? matricula;
+  final String? setor;
+  final String? ghe;
+  final String? cargo;
+  final String medicaoStatus;
+  final String payloadJson;
+  final DateTime updatedAt;
+  final DateTime? deletedAt;
+  final bool dirty;
+  final String? dirtyOp;
+  final DateTime localCreatedAt;
+  final DateTime localUpdatedAt;
+  const FuncionarioRow(
+      {required this.id,
+      required this.version,
+      required this.empresaId,
+      required this.nome,
+      this.matricula,
+      this.setor,
+      this.ghe,
+      this.cargo,
+      required this.medicaoStatus,
+      required this.payloadJson,
+      required this.updatedAt,
+      this.deletedAt,
+      required this.dirty,
+      this.dirtyOp,
+      required this.localCreatedAt,
+      required this.localUpdatedAt});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['version'] = Variable<int>(version);
+    map['empresa_id'] = Variable<String>(empresaId);
+    map['nome'] = Variable<String>(nome);
+    if (!nullToAbsent || matricula != null) {
+      map['matricula'] = Variable<String>(matricula);
+    }
+    if (!nullToAbsent || setor != null) {
+      map['setor'] = Variable<String>(setor);
+    }
+    if (!nullToAbsent || ghe != null) {
+      map['ghe'] = Variable<String>(ghe);
+    }
+    if (!nullToAbsent || cargo != null) {
+      map['cargo'] = Variable<String>(cargo);
+    }
+    map['medicao_status'] = Variable<String>(medicaoStatus);
+    map['payload_json'] = Variable<String>(payloadJson);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
+    map['dirty'] = Variable<bool>(dirty);
+    if (!nullToAbsent || dirtyOp != null) {
+      map['dirty_op'] = Variable<String>(dirtyOp);
+    }
+    map['local_created_at'] = Variable<DateTime>(localCreatedAt);
+    map['local_updated_at'] = Variable<DateTime>(localUpdatedAt);
+    return map;
+  }
+
+  FuncionariosCompanion toCompanion(bool nullToAbsent) {
+    return FuncionariosCompanion(
+      id: Value(id),
+      version: Value(version),
+      empresaId: Value(empresaId),
+      nome: Value(nome),
+      matricula: matricula == null && nullToAbsent
+          ? const Value.absent()
+          : Value(matricula),
+      setor:
+          setor == null && nullToAbsent ? const Value.absent() : Value(setor),
+      ghe: ghe == null && nullToAbsent ? const Value.absent() : Value(ghe),
+      cargo:
+          cargo == null && nullToAbsent ? const Value.absent() : Value(cargo),
+      medicaoStatus: Value(medicaoStatus),
+      payloadJson: Value(payloadJson),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      dirty: Value(dirty),
+      dirtyOp: dirtyOp == null && nullToAbsent
+          ? const Value.absent()
+          : Value(dirtyOp),
+      localCreatedAt: Value(localCreatedAt),
+      localUpdatedAt: Value(localUpdatedAt),
+    );
+  }
+
+  factory FuncionarioRow.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return FuncionarioRow(
+      id: serializer.fromJson<String>(json['id']),
+      version: serializer.fromJson<int>(json['version']),
+      empresaId: serializer.fromJson<String>(json['empresaId']),
+      nome: serializer.fromJson<String>(json['nome']),
+      matricula: serializer.fromJson<String?>(json['matricula']),
+      setor: serializer.fromJson<String?>(json['setor']),
+      ghe: serializer.fromJson<String?>(json['ghe']),
+      cargo: serializer.fromJson<String?>(json['cargo']),
+      medicaoStatus: serializer.fromJson<String>(json['medicaoStatus']),
+      payloadJson: serializer.fromJson<String>(json['payloadJson']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+      dirty: serializer.fromJson<bool>(json['dirty']),
+      dirtyOp: serializer.fromJson<String?>(json['dirtyOp']),
+      localCreatedAt: serializer.fromJson<DateTime>(json['localCreatedAt']),
+      localUpdatedAt: serializer.fromJson<DateTime>(json['localUpdatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'version': serializer.toJson<int>(version),
+      'empresaId': serializer.toJson<String>(empresaId),
+      'nome': serializer.toJson<String>(nome),
+      'matricula': serializer.toJson<String?>(matricula),
+      'setor': serializer.toJson<String?>(setor),
+      'ghe': serializer.toJson<String?>(ghe),
+      'cargo': serializer.toJson<String?>(cargo),
+      'medicaoStatus': serializer.toJson<String>(medicaoStatus),
+      'payloadJson': serializer.toJson<String>(payloadJson),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+      'dirty': serializer.toJson<bool>(dirty),
+      'dirtyOp': serializer.toJson<String?>(dirtyOp),
+      'localCreatedAt': serializer.toJson<DateTime>(localCreatedAt),
+      'localUpdatedAt': serializer.toJson<DateTime>(localUpdatedAt),
+    };
+  }
+
+  FuncionarioRow copyWith(
+          {String? id,
+          int? version,
+          String? empresaId,
+          String? nome,
+          Value<String?> matricula = const Value.absent(),
+          Value<String?> setor = const Value.absent(),
+          Value<String?> ghe = const Value.absent(),
+          Value<String?> cargo = const Value.absent(),
+          String? medicaoStatus,
+          String? payloadJson,
+          DateTime? updatedAt,
+          Value<DateTime?> deletedAt = const Value.absent(),
+          bool? dirty,
+          Value<String?> dirtyOp = const Value.absent(),
+          DateTime? localCreatedAt,
+          DateTime? localUpdatedAt}) =>
+      FuncionarioRow(
+        id: id ?? this.id,
+        version: version ?? this.version,
+        empresaId: empresaId ?? this.empresaId,
+        nome: nome ?? this.nome,
+        matricula: matricula.present ? matricula.value : this.matricula,
+        setor: setor.present ? setor.value : this.setor,
+        ghe: ghe.present ? ghe.value : this.ghe,
+        cargo: cargo.present ? cargo.value : this.cargo,
+        medicaoStatus: medicaoStatus ?? this.medicaoStatus,
+        payloadJson: payloadJson ?? this.payloadJson,
+        updatedAt: updatedAt ?? this.updatedAt,
+        deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+        dirty: dirty ?? this.dirty,
+        dirtyOp: dirtyOp.present ? dirtyOp.value : this.dirtyOp,
+        localCreatedAt: localCreatedAt ?? this.localCreatedAt,
+        localUpdatedAt: localUpdatedAt ?? this.localUpdatedAt,
+      );
+  FuncionarioRow copyWithCompanion(FuncionariosCompanion data) {
+    return FuncionarioRow(
+      id: data.id.present ? data.id.value : this.id,
+      version: data.version.present ? data.version.value : this.version,
+      empresaId: data.empresaId.present ? data.empresaId.value : this.empresaId,
+      nome: data.nome.present ? data.nome.value : this.nome,
+      matricula: data.matricula.present ? data.matricula.value : this.matricula,
+      setor: data.setor.present ? data.setor.value : this.setor,
+      ghe: data.ghe.present ? data.ghe.value : this.ghe,
+      cargo: data.cargo.present ? data.cargo.value : this.cargo,
+      medicaoStatus: data.medicaoStatus.present
+          ? data.medicaoStatus.value
+          : this.medicaoStatus,
+      payloadJson:
+          data.payloadJson.present ? data.payloadJson.value : this.payloadJson,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      dirty: data.dirty.present ? data.dirty.value : this.dirty,
+      dirtyOp: data.dirtyOp.present ? data.dirtyOp.value : this.dirtyOp,
+      localCreatedAt: data.localCreatedAt.present
+          ? data.localCreatedAt.value
+          : this.localCreatedAt,
+      localUpdatedAt: data.localUpdatedAt.present
+          ? data.localUpdatedAt.value
+          : this.localUpdatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FuncionarioRow(')
+          ..write('id: $id, ')
+          ..write('version: $version, ')
+          ..write('empresaId: $empresaId, ')
+          ..write('nome: $nome, ')
+          ..write('matricula: $matricula, ')
+          ..write('setor: $setor, ')
+          ..write('ghe: $ghe, ')
+          ..write('cargo: $cargo, ')
+          ..write('medicaoStatus: $medicaoStatus, ')
+          ..write('payloadJson: $payloadJson, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('dirty: $dirty, ')
+          ..write('dirtyOp: $dirtyOp, ')
+          ..write('localCreatedAt: $localCreatedAt, ')
+          ..write('localUpdatedAt: $localUpdatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+      id,
+      version,
+      empresaId,
+      nome,
+      matricula,
+      setor,
+      ghe,
+      cargo,
+      medicaoStatus,
+      payloadJson,
+      updatedAt,
+      deletedAt,
+      dirty,
+      dirtyOp,
+      localCreatedAt,
+      localUpdatedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is FuncionarioRow &&
+          other.id == this.id &&
+          other.version == this.version &&
+          other.empresaId == this.empresaId &&
+          other.nome == this.nome &&
+          other.matricula == this.matricula &&
+          other.setor == this.setor &&
+          other.ghe == this.ghe &&
+          other.cargo == this.cargo &&
+          other.medicaoStatus == this.medicaoStatus &&
+          other.payloadJson == this.payloadJson &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.dirty == this.dirty &&
+          other.dirtyOp == this.dirtyOp &&
+          other.localCreatedAt == this.localCreatedAt &&
+          other.localUpdatedAt == this.localUpdatedAt);
+}
+
+class FuncionariosCompanion extends UpdateCompanion<FuncionarioRow> {
+  final Value<String> id;
+  final Value<int> version;
+  final Value<String> empresaId;
+  final Value<String> nome;
+  final Value<String?> matricula;
+  final Value<String?> setor;
+  final Value<String?> ghe;
+  final Value<String?> cargo;
+  final Value<String> medicaoStatus;
+  final Value<String> payloadJson;
+  final Value<DateTime> updatedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<bool> dirty;
+  final Value<String?> dirtyOp;
+  final Value<DateTime> localCreatedAt;
+  final Value<DateTime> localUpdatedAt;
+  final Value<int> rowid;
+  const FuncionariosCompanion({
+    this.id = const Value.absent(),
+    this.version = const Value.absent(),
+    this.empresaId = const Value.absent(),
+    this.nome = const Value.absent(),
+    this.matricula = const Value.absent(),
+    this.setor = const Value.absent(),
+    this.ghe = const Value.absent(),
+    this.cargo = const Value.absent(),
+    this.medicaoStatus = const Value.absent(),
+    this.payloadJson = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.dirty = const Value.absent(),
+    this.dirtyOp = const Value.absent(),
+    this.localCreatedAt = const Value.absent(),
+    this.localUpdatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  FuncionariosCompanion.insert({
+    required String id,
+    this.version = const Value.absent(),
+    required String empresaId,
+    required String nome,
+    this.matricula = const Value.absent(),
+    this.setor = const Value.absent(),
+    this.ghe = const Value.absent(),
+    this.cargo = const Value.absent(),
+    this.medicaoStatus = const Value.absent(),
+    required String payloadJson,
+    required DateTime updatedAt,
+    this.deletedAt = const Value.absent(),
+    this.dirty = const Value.absent(),
+    this.dirtyOp = const Value.absent(),
+    this.localCreatedAt = const Value.absent(),
+    this.localUpdatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  })  : id = Value(id),
+        empresaId = Value(empresaId),
+        nome = Value(nome),
+        payloadJson = Value(payloadJson),
+        updatedAt = Value(updatedAt);
+  static Insertable<FuncionarioRow> custom({
+    Expression<String>? id,
+    Expression<int>? version,
+    Expression<String>? empresaId,
+    Expression<String>? nome,
+    Expression<String>? matricula,
+    Expression<String>? setor,
+    Expression<String>? ghe,
+    Expression<String>? cargo,
+    Expression<String>? medicaoStatus,
+    Expression<String>? payloadJson,
+    Expression<DateTime>? updatedAt,
+    Expression<DateTime>? deletedAt,
+    Expression<bool>? dirty,
+    Expression<String>? dirtyOp,
+    Expression<DateTime>? localCreatedAt,
+    Expression<DateTime>? localUpdatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (version != null) 'version': version,
+      if (empresaId != null) 'empresa_id': empresaId,
+      if (nome != null) 'nome': nome,
+      if (matricula != null) 'matricula': matricula,
+      if (setor != null) 'setor': setor,
+      if (ghe != null) 'ghe': ghe,
+      if (cargo != null) 'cargo': cargo,
+      if (medicaoStatus != null) 'medicao_status': medicaoStatus,
+      if (payloadJson != null) 'payload_json': payloadJson,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (dirty != null) 'dirty': dirty,
+      if (dirtyOp != null) 'dirty_op': dirtyOp,
+      if (localCreatedAt != null) 'local_created_at': localCreatedAt,
+      if (localUpdatedAt != null) 'local_updated_at': localUpdatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  FuncionariosCompanion copyWith(
+      {Value<String>? id,
+      Value<int>? version,
+      Value<String>? empresaId,
+      Value<String>? nome,
+      Value<String?>? matricula,
+      Value<String?>? setor,
+      Value<String?>? ghe,
+      Value<String?>? cargo,
+      Value<String>? medicaoStatus,
+      Value<String>? payloadJson,
+      Value<DateTime>? updatedAt,
+      Value<DateTime?>? deletedAt,
+      Value<bool>? dirty,
+      Value<String?>? dirtyOp,
+      Value<DateTime>? localCreatedAt,
+      Value<DateTime>? localUpdatedAt,
+      Value<int>? rowid}) {
+    return FuncionariosCompanion(
+      id: id ?? this.id,
+      version: version ?? this.version,
+      empresaId: empresaId ?? this.empresaId,
+      nome: nome ?? this.nome,
+      matricula: matricula ?? this.matricula,
+      setor: setor ?? this.setor,
+      ghe: ghe ?? this.ghe,
+      cargo: cargo ?? this.cargo,
+      medicaoStatus: medicaoStatus ?? this.medicaoStatus,
+      payloadJson: payloadJson ?? this.payloadJson,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      dirty: dirty ?? this.dirty,
+      dirtyOp: dirtyOp ?? this.dirtyOp,
+      localCreatedAt: localCreatedAt ?? this.localCreatedAt,
+      localUpdatedAt: localUpdatedAt ?? this.localUpdatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (version.present) {
+      map['version'] = Variable<int>(version.value);
+    }
+    if (empresaId.present) {
+      map['empresa_id'] = Variable<String>(empresaId.value);
+    }
+    if (nome.present) {
+      map['nome'] = Variable<String>(nome.value);
+    }
+    if (matricula.present) {
+      map['matricula'] = Variable<String>(matricula.value);
+    }
+    if (setor.present) {
+      map['setor'] = Variable<String>(setor.value);
+    }
+    if (ghe.present) {
+      map['ghe'] = Variable<String>(ghe.value);
+    }
+    if (cargo.present) {
+      map['cargo'] = Variable<String>(cargo.value);
+    }
+    if (medicaoStatus.present) {
+      map['medicao_status'] = Variable<String>(medicaoStatus.value);
+    }
+    if (payloadJson.present) {
+      map['payload_json'] = Variable<String>(payloadJson.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
+    if (dirty.present) {
+      map['dirty'] = Variable<bool>(dirty.value);
+    }
+    if (dirtyOp.present) {
+      map['dirty_op'] = Variable<String>(dirtyOp.value);
+    }
+    if (localCreatedAt.present) {
+      map['local_created_at'] = Variable<DateTime>(localCreatedAt.value);
+    }
+    if (localUpdatedAt.present) {
+      map['local_updated_at'] = Variable<DateTime>(localUpdatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FuncionariosCompanion(')
+          ..write('id: $id, ')
+          ..write('version: $version, ')
+          ..write('empresaId: $empresaId, ')
+          ..write('nome: $nome, ')
+          ..write('matricula: $matricula, ')
+          ..write('setor: $setor, ')
+          ..write('ghe: $ghe, ')
+          ..write('cargo: $cargo, ')
+          ..write('medicaoStatus: $medicaoStatus, ')
+          ..write('payloadJson: $payloadJson, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('dirty: $dirty, ')
+          ..write('dirtyOp: $dirtyOp, ')
+          ..write('localCreatedAt: $localCreatedAt, ')
+          ..write('localUpdatedAt: $localUpdatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $MedicoesTable extends Medicoes
     with TableInfo<$MedicoesTable, MedicaoRow> {
   @override
@@ -1224,17 +2534,813 @@ class KvStoreCompanion extends UpdateCompanion<KvRow> {
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
+  late final $EmpresasTable empresas = $EmpresasTable(this);
+  late final $FuncionariosTable funcionarios = $FuncionariosTable(this);
   late final $MedicoesTable medicoes = $MedicoesTable(this);
   late final $OutboxOpsTable outboxOps = $OutboxOpsTable(this);
   late final $KvStoreTable kvStore = $KvStoreTable(this);
+  late final EmpresasDao empresasDao = EmpresasDao(this as AppDatabase);
+  late final FuncionariosDao funcionariosDao =
+      FuncionariosDao(this as AppDatabase);
+  late final MedicoesDao medicoesDao = MedicoesDao(this as AppDatabase);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
   List<DatabaseSchemaEntity> get allSchemaEntities =>
-      [medicoes, outboxOps, kvStore];
+      [empresas, funcionarios, medicoes, outboxOps, kvStore];
 }
 
+typedef $$EmpresasTableCreateCompanionBuilder = EmpresasCompanion Function({
+  required String id,
+  Value<int> version,
+  required String nome,
+  Value<String?> cnpj,
+  required String payloadJson,
+  required DateTime updatedAt,
+  Value<DateTime?> deletedAt,
+  Value<bool> dirty,
+  Value<String?> dirtyOp,
+  Value<DateTime> localCreatedAt,
+  Value<DateTime> localUpdatedAt,
+  Value<int> rowid,
+});
+typedef $$EmpresasTableUpdateCompanionBuilder = EmpresasCompanion Function({
+  Value<String> id,
+  Value<int> version,
+  Value<String> nome,
+  Value<String?> cnpj,
+  Value<String> payloadJson,
+  Value<DateTime> updatedAt,
+  Value<DateTime?> deletedAt,
+  Value<bool> dirty,
+  Value<String?> dirtyOp,
+  Value<DateTime> localCreatedAt,
+  Value<DateTime> localUpdatedAt,
+  Value<int> rowid,
+});
+
+final class $$EmpresasTableReferences
+    extends BaseReferences<_$AppDatabase, $EmpresasTable, EmpresaRow> {
+  $$EmpresasTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static MultiTypedResultKey<$FuncionariosTable, List<FuncionarioRow>>
+      _funcionariosRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+          db.funcionarios,
+          aliasName:
+              $_aliasNameGenerator(db.empresas.id, db.funcionarios.empresaId));
+
+  $$FuncionariosTableProcessedTableManager get funcionariosRefs {
+    final manager = $$FuncionariosTableTableManager($_db, $_db.funcionarios)
+        .filter((f) => f.empresaId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_funcionariosRefsTable($_db));
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: cache));
+  }
+}
+
+class $$EmpresasTableFilterComposer
+    extends Composer<_$AppDatabase, $EmpresasTable> {
+  $$EmpresasTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get version => $composableBuilder(
+      column: $table.version, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get nome => $composableBuilder(
+      column: $table.nome, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get cnpj => $composableBuilder(
+      column: $table.cnpj, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get payloadJson => $composableBuilder(
+      column: $table.payloadJson, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+      column: $table.updatedAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
+      column: $table.deletedAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<bool> get dirty => $composableBuilder(
+      column: $table.dirty, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get dirtyOp => $composableBuilder(
+      column: $table.dirtyOp, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get localCreatedAt => $composableBuilder(
+      column: $table.localCreatedAt,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get localUpdatedAt => $composableBuilder(
+      column: $table.localUpdatedAt,
+      builder: (column) => ColumnFilters(column));
+
+  Expression<bool> funcionariosRefs(
+      Expression<bool> Function($$FuncionariosTableFilterComposer f) f) {
+    final $$FuncionariosTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.id,
+        referencedTable: $db.funcionarios,
+        getReferencedColumn: (t) => t.empresaId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$FuncionariosTableFilterComposer(
+              $db: $db,
+              $table: $db.funcionarios,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+}
+
+class $$EmpresasTableOrderingComposer
+    extends Composer<_$AppDatabase, $EmpresasTable> {
+  $$EmpresasTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get version => $composableBuilder(
+      column: $table.version, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get nome => $composableBuilder(
+      column: $table.nome, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get cnpj => $composableBuilder(
+      column: $table.cnpj, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get payloadJson => $composableBuilder(
+      column: $table.payloadJson, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+      column: $table.updatedAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
+      column: $table.deletedAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<bool> get dirty => $composableBuilder(
+      column: $table.dirty, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get dirtyOp => $composableBuilder(
+      column: $table.dirtyOp, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get localCreatedAt => $composableBuilder(
+      column: $table.localCreatedAt,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get localUpdatedAt => $composableBuilder(
+      column: $table.localUpdatedAt,
+      builder: (column) => ColumnOrderings(column));
+}
+
+class $$EmpresasTableAnnotationComposer
+    extends Composer<_$AppDatabase, $EmpresasTable> {
+  $$EmpresasTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get version =>
+      $composableBuilder(column: $table.version, builder: (column) => column);
+
+  GeneratedColumn<String> get nome =>
+      $composableBuilder(column: $table.nome, builder: (column) => column);
+
+  GeneratedColumn<String> get cnpj =>
+      $composableBuilder(column: $table.cnpj, builder: (column) => column);
+
+  GeneratedColumn<String> get payloadJson => $composableBuilder(
+      column: $table.payloadJson, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<bool> get dirty =>
+      $composableBuilder(column: $table.dirty, builder: (column) => column);
+
+  GeneratedColumn<String> get dirtyOp =>
+      $composableBuilder(column: $table.dirtyOp, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get localCreatedAt => $composableBuilder(
+      column: $table.localCreatedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get localUpdatedAt => $composableBuilder(
+      column: $table.localUpdatedAt, builder: (column) => column);
+
+  Expression<T> funcionariosRefs<T extends Object>(
+      Expression<T> Function($$FuncionariosTableAnnotationComposer a) f) {
+    final $$FuncionariosTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.id,
+        referencedTable: $db.funcionarios,
+        getReferencedColumn: (t) => t.empresaId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$FuncionariosTableAnnotationComposer(
+              $db: $db,
+              $table: $db.funcionarios,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+}
+
+class $$EmpresasTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $EmpresasTable,
+    EmpresaRow,
+    $$EmpresasTableFilterComposer,
+    $$EmpresasTableOrderingComposer,
+    $$EmpresasTableAnnotationComposer,
+    $$EmpresasTableCreateCompanionBuilder,
+    $$EmpresasTableUpdateCompanionBuilder,
+    (EmpresaRow, $$EmpresasTableReferences),
+    EmpresaRow,
+    PrefetchHooks Function({bool funcionariosRefs})> {
+  $$EmpresasTableTableManager(_$AppDatabase db, $EmpresasTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$EmpresasTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$EmpresasTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$EmpresasTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> id = const Value.absent(),
+            Value<int> version = const Value.absent(),
+            Value<String> nome = const Value.absent(),
+            Value<String?> cnpj = const Value.absent(),
+            Value<String> payloadJson = const Value.absent(),
+            Value<DateTime> updatedAt = const Value.absent(),
+            Value<DateTime?> deletedAt = const Value.absent(),
+            Value<bool> dirty = const Value.absent(),
+            Value<String?> dirtyOp = const Value.absent(),
+            Value<DateTime> localCreatedAt = const Value.absent(),
+            Value<DateTime> localUpdatedAt = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              EmpresasCompanion(
+            id: id,
+            version: version,
+            nome: nome,
+            cnpj: cnpj,
+            payloadJson: payloadJson,
+            updatedAt: updatedAt,
+            deletedAt: deletedAt,
+            dirty: dirty,
+            dirtyOp: dirtyOp,
+            localCreatedAt: localCreatedAt,
+            localUpdatedAt: localUpdatedAt,
+            rowid: rowid,
+          ),
+          createCompanionCallback: ({
+            required String id,
+            Value<int> version = const Value.absent(),
+            required String nome,
+            Value<String?> cnpj = const Value.absent(),
+            required String payloadJson,
+            required DateTime updatedAt,
+            Value<DateTime?> deletedAt = const Value.absent(),
+            Value<bool> dirty = const Value.absent(),
+            Value<String?> dirtyOp = const Value.absent(),
+            Value<DateTime> localCreatedAt = const Value.absent(),
+            Value<DateTime> localUpdatedAt = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              EmpresasCompanion.insert(
+            id: id,
+            version: version,
+            nome: nome,
+            cnpj: cnpj,
+            payloadJson: payloadJson,
+            updatedAt: updatedAt,
+            deletedAt: deletedAt,
+            dirty: dirty,
+            dirtyOp: dirtyOp,
+            localCreatedAt: localCreatedAt,
+            localUpdatedAt: localUpdatedAt,
+            rowid: rowid,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) =>
+                  (e.readTable(table), $$EmpresasTableReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: ({funcionariosRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [if (funcionariosRefs) db.funcionarios],
+              addJoins: null,
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (funcionariosRefs)
+                    await $_getPrefetchedData<EmpresaRow, $EmpresasTable,
+                            FuncionarioRow>(
+                        currentTable: table,
+                        referencedTable: $$EmpresasTableReferences
+                            ._funcionariosRefsTable(db),
+                        managerFromTypedResult: (p0) =>
+                            $$EmpresasTableReferences(db, table, p0)
+                                .funcionariosRefs,
+                        referencedItemsForCurrentItem:
+                            (item, referencedItems) => referencedItems
+                                .where((e) => e.empresaId == item.id),
+                        typedResults: items)
+                ];
+              },
+            );
+          },
+        ));
+}
+
+typedef $$EmpresasTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $EmpresasTable,
+    EmpresaRow,
+    $$EmpresasTableFilterComposer,
+    $$EmpresasTableOrderingComposer,
+    $$EmpresasTableAnnotationComposer,
+    $$EmpresasTableCreateCompanionBuilder,
+    $$EmpresasTableUpdateCompanionBuilder,
+    (EmpresaRow, $$EmpresasTableReferences),
+    EmpresaRow,
+    PrefetchHooks Function({bool funcionariosRefs})>;
+typedef $$FuncionariosTableCreateCompanionBuilder = FuncionariosCompanion
+    Function({
+  required String id,
+  Value<int> version,
+  required String empresaId,
+  required String nome,
+  Value<String?> matricula,
+  Value<String?> setor,
+  Value<String?> ghe,
+  Value<String?> cargo,
+  Value<String> medicaoStatus,
+  required String payloadJson,
+  required DateTime updatedAt,
+  Value<DateTime?> deletedAt,
+  Value<bool> dirty,
+  Value<String?> dirtyOp,
+  Value<DateTime> localCreatedAt,
+  Value<DateTime> localUpdatedAt,
+  Value<int> rowid,
+});
+typedef $$FuncionariosTableUpdateCompanionBuilder = FuncionariosCompanion
+    Function({
+  Value<String> id,
+  Value<int> version,
+  Value<String> empresaId,
+  Value<String> nome,
+  Value<String?> matricula,
+  Value<String?> setor,
+  Value<String?> ghe,
+  Value<String?> cargo,
+  Value<String> medicaoStatus,
+  Value<String> payloadJson,
+  Value<DateTime> updatedAt,
+  Value<DateTime?> deletedAt,
+  Value<bool> dirty,
+  Value<String?> dirtyOp,
+  Value<DateTime> localCreatedAt,
+  Value<DateTime> localUpdatedAt,
+  Value<int> rowid,
+});
+
+final class $$FuncionariosTableReferences
+    extends BaseReferences<_$AppDatabase, $FuncionariosTable, FuncionarioRow> {
+  $$FuncionariosTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $EmpresasTable _empresaIdTable(_$AppDatabase db) =>
+      db.empresas.createAlias(
+          $_aliasNameGenerator(db.funcionarios.empresaId, db.empresas.id));
+
+  $$EmpresasTableProcessedTableManager get empresaId {
+    final $_column = $_itemColumn<String>('empresa_id')!;
+
+    final manager = $$EmpresasTableTableManager($_db, $_db.empresas)
+        .filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_empresaIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: [item]));
+  }
+}
+
+class $$FuncionariosTableFilterComposer
+    extends Composer<_$AppDatabase, $FuncionariosTable> {
+  $$FuncionariosTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get version => $composableBuilder(
+      column: $table.version, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get nome => $composableBuilder(
+      column: $table.nome, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get matricula => $composableBuilder(
+      column: $table.matricula, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get setor => $composableBuilder(
+      column: $table.setor, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get ghe => $composableBuilder(
+      column: $table.ghe, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get cargo => $composableBuilder(
+      column: $table.cargo, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get medicaoStatus => $composableBuilder(
+      column: $table.medicaoStatus, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get payloadJson => $composableBuilder(
+      column: $table.payloadJson, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+      column: $table.updatedAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
+      column: $table.deletedAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<bool> get dirty => $composableBuilder(
+      column: $table.dirty, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get dirtyOp => $composableBuilder(
+      column: $table.dirtyOp, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get localCreatedAt => $composableBuilder(
+      column: $table.localCreatedAt,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get localUpdatedAt => $composableBuilder(
+      column: $table.localUpdatedAt,
+      builder: (column) => ColumnFilters(column));
+
+  $$EmpresasTableFilterComposer get empresaId {
+    final $$EmpresasTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.empresaId,
+        referencedTable: $db.empresas,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$EmpresasTableFilterComposer(
+              $db: $db,
+              $table: $db.empresas,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$FuncionariosTableOrderingComposer
+    extends Composer<_$AppDatabase, $FuncionariosTable> {
+  $$FuncionariosTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get version => $composableBuilder(
+      column: $table.version, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get nome => $composableBuilder(
+      column: $table.nome, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get matricula => $composableBuilder(
+      column: $table.matricula, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get setor => $composableBuilder(
+      column: $table.setor, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get ghe => $composableBuilder(
+      column: $table.ghe, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get cargo => $composableBuilder(
+      column: $table.cargo, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get medicaoStatus => $composableBuilder(
+      column: $table.medicaoStatus,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get payloadJson => $composableBuilder(
+      column: $table.payloadJson, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+      column: $table.updatedAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
+      column: $table.deletedAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<bool> get dirty => $composableBuilder(
+      column: $table.dirty, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get dirtyOp => $composableBuilder(
+      column: $table.dirtyOp, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get localCreatedAt => $composableBuilder(
+      column: $table.localCreatedAt,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get localUpdatedAt => $composableBuilder(
+      column: $table.localUpdatedAt,
+      builder: (column) => ColumnOrderings(column));
+
+  $$EmpresasTableOrderingComposer get empresaId {
+    final $$EmpresasTableOrderingComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.empresaId,
+        referencedTable: $db.empresas,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$EmpresasTableOrderingComposer(
+              $db: $db,
+              $table: $db.empresas,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$FuncionariosTableAnnotationComposer
+    extends Composer<_$AppDatabase, $FuncionariosTable> {
+  $$FuncionariosTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get version =>
+      $composableBuilder(column: $table.version, builder: (column) => column);
+
+  GeneratedColumn<String> get nome =>
+      $composableBuilder(column: $table.nome, builder: (column) => column);
+
+  GeneratedColumn<String> get matricula =>
+      $composableBuilder(column: $table.matricula, builder: (column) => column);
+
+  GeneratedColumn<String> get setor =>
+      $composableBuilder(column: $table.setor, builder: (column) => column);
+
+  GeneratedColumn<String> get ghe =>
+      $composableBuilder(column: $table.ghe, builder: (column) => column);
+
+  GeneratedColumn<String> get cargo =>
+      $composableBuilder(column: $table.cargo, builder: (column) => column);
+
+  GeneratedColumn<String> get medicaoStatus => $composableBuilder(
+      column: $table.medicaoStatus, builder: (column) => column);
+
+  GeneratedColumn<String> get payloadJson => $composableBuilder(
+      column: $table.payloadJson, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<bool> get dirty =>
+      $composableBuilder(column: $table.dirty, builder: (column) => column);
+
+  GeneratedColumn<String> get dirtyOp =>
+      $composableBuilder(column: $table.dirtyOp, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get localCreatedAt => $composableBuilder(
+      column: $table.localCreatedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get localUpdatedAt => $composableBuilder(
+      column: $table.localUpdatedAt, builder: (column) => column);
+
+  $$EmpresasTableAnnotationComposer get empresaId {
+    final $$EmpresasTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.empresaId,
+        referencedTable: $db.empresas,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$EmpresasTableAnnotationComposer(
+              $db: $db,
+              $table: $db.empresas,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$FuncionariosTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $FuncionariosTable,
+    FuncionarioRow,
+    $$FuncionariosTableFilterComposer,
+    $$FuncionariosTableOrderingComposer,
+    $$FuncionariosTableAnnotationComposer,
+    $$FuncionariosTableCreateCompanionBuilder,
+    $$FuncionariosTableUpdateCompanionBuilder,
+    (FuncionarioRow, $$FuncionariosTableReferences),
+    FuncionarioRow,
+    PrefetchHooks Function({bool empresaId})> {
+  $$FuncionariosTableTableManager(_$AppDatabase db, $FuncionariosTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$FuncionariosTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$FuncionariosTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$FuncionariosTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> id = const Value.absent(),
+            Value<int> version = const Value.absent(),
+            Value<String> empresaId = const Value.absent(),
+            Value<String> nome = const Value.absent(),
+            Value<String?> matricula = const Value.absent(),
+            Value<String?> setor = const Value.absent(),
+            Value<String?> ghe = const Value.absent(),
+            Value<String?> cargo = const Value.absent(),
+            Value<String> medicaoStatus = const Value.absent(),
+            Value<String> payloadJson = const Value.absent(),
+            Value<DateTime> updatedAt = const Value.absent(),
+            Value<DateTime?> deletedAt = const Value.absent(),
+            Value<bool> dirty = const Value.absent(),
+            Value<String?> dirtyOp = const Value.absent(),
+            Value<DateTime> localCreatedAt = const Value.absent(),
+            Value<DateTime> localUpdatedAt = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              FuncionariosCompanion(
+            id: id,
+            version: version,
+            empresaId: empresaId,
+            nome: nome,
+            matricula: matricula,
+            setor: setor,
+            ghe: ghe,
+            cargo: cargo,
+            medicaoStatus: medicaoStatus,
+            payloadJson: payloadJson,
+            updatedAt: updatedAt,
+            deletedAt: deletedAt,
+            dirty: dirty,
+            dirtyOp: dirtyOp,
+            localCreatedAt: localCreatedAt,
+            localUpdatedAt: localUpdatedAt,
+            rowid: rowid,
+          ),
+          createCompanionCallback: ({
+            required String id,
+            Value<int> version = const Value.absent(),
+            required String empresaId,
+            required String nome,
+            Value<String?> matricula = const Value.absent(),
+            Value<String?> setor = const Value.absent(),
+            Value<String?> ghe = const Value.absent(),
+            Value<String?> cargo = const Value.absent(),
+            Value<String> medicaoStatus = const Value.absent(),
+            required String payloadJson,
+            required DateTime updatedAt,
+            Value<DateTime?> deletedAt = const Value.absent(),
+            Value<bool> dirty = const Value.absent(),
+            Value<String?> dirtyOp = const Value.absent(),
+            Value<DateTime> localCreatedAt = const Value.absent(),
+            Value<DateTime> localUpdatedAt = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              FuncionariosCompanion.insert(
+            id: id,
+            version: version,
+            empresaId: empresaId,
+            nome: nome,
+            matricula: matricula,
+            setor: setor,
+            ghe: ghe,
+            cargo: cargo,
+            medicaoStatus: medicaoStatus,
+            payloadJson: payloadJson,
+            updatedAt: updatedAt,
+            deletedAt: deletedAt,
+            dirty: dirty,
+            dirtyOp: dirtyOp,
+            localCreatedAt: localCreatedAt,
+            localUpdatedAt: localUpdatedAt,
+            rowid: rowid,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (
+                    e.readTable(table),
+                    $$FuncionariosTableReferences(db, table, e)
+                  ))
+              .toList(),
+          prefetchHooksCallback: ({empresaId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins: <
+                  T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic>>(state) {
+                if (empresaId) {
+                  state = state.withJoin(
+                    currentTable: table,
+                    currentColumn: table.empresaId,
+                    referencedTable:
+                        $$FuncionariosTableReferences._empresaIdTable(db),
+                    referencedColumn:
+                        $$FuncionariosTableReferences._empresaIdTable(db).id,
+                  ) as T;
+                }
+
+                return state;
+              },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ));
+}
+
+typedef $$FuncionariosTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $FuncionariosTable,
+    FuncionarioRow,
+    $$FuncionariosTableFilterComposer,
+    $$FuncionariosTableOrderingComposer,
+    $$FuncionariosTableAnnotationComposer,
+    $$FuncionariosTableCreateCompanionBuilder,
+    $$FuncionariosTableUpdateCompanionBuilder,
+    (FuncionarioRow, $$FuncionariosTableReferences),
+    FuncionarioRow,
+    PrefetchHooks Function({bool empresaId})>;
 typedef $$MedicoesTableCreateCompanionBuilder = MedicoesCompanion Function({
   required String id,
   Value<int> version,
@@ -1845,6 +3951,10 @@ typedef $$KvStoreTableProcessedTableManager = ProcessedTableManager<
 class $AppDatabaseManager {
   final _$AppDatabase _db;
   $AppDatabaseManager(this._db);
+  $$EmpresasTableTableManager get empresas =>
+      $$EmpresasTableTableManager(_db, _db.empresas);
+  $$FuncionariosTableTableManager get funcionarios =>
+      $$FuncionariosTableTableManager(_db, _db.funcionarios);
   $$MedicoesTableTableManager get medicoes =>
       $$MedicoesTableTableManager(_db, _db.medicoes);
   $$OutboxOpsTableTableManager get outboxOps =>

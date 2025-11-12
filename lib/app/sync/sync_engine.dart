@@ -1,52 +1,88 @@
 // lib/app/sync/sync_engine.dart
 import 'dart:async';
 import 'package:connectivity_plus/connectivity_plus.dart';
+import 'package:flutter/foundation.dart';
+
+// Repositórios
 import '../data/repository/medicoes_repository.dart';
+// --- INÍCIO DAS ADIÇÕES ---
+import '../data/repository/empresas_repository.dart';
+import '../data/repository/funcionarios_repository.dart';
+// --- FIM DAS ADIÇÕES ---
 
 class SyncEngine {
-  final MedicoesRepository repo;
+  final MedicoesRepository _medicoesRepo;
+  // --- INÍCIO DAS ADIÇÕES ---
+  final EmpresasRepository _empresasRepo;
+  final FuncionariosRepository _funcionariosRepo;
+  // --- FIM DAS ADIÇÕES ---
+
   Timer? _timer;
-  StreamSubscription<ConnectivityResult>? _connSub;
-  bool _started = false;
+  bool _isDisposed = false;
+  bool _isSyncing = false;
+  final Connectivity _connectivity = Connectivity();
 
-  // Ajuste o intervalo aqui
-  final Duration interval;
-
-  SyncEngine(this.repo, {this.interval = const Duration(minutes: 2)});
+  // ATUALIZAÇÃO: Construtor agora recebe os 3 repositórios
+  SyncEngine(
+    this._medicoesRepo,
+    this._empresasRepo,
+    this._funcionariosRepo,
+  );
 
   void start() {
-    if (_started) return;
-    _started = true;
+    if (_timer != null || _isDisposed) return;
+    debugPrint('[SyncEngine] Iniciando...');
 
-    // 1ª rodada
-    _kick();
+    // Sincroniza imediatamente ao iniciar
+    _run();
 
-    // Listener de rede
-    _connSub = Connectivity().onConnectivityChanged.listen((status) {
-      if (status != ConnectivityResult.none) {
-        _kick();
-      }
+    // E agenda a sincronização periódica (ex: a cada 5 minutos)
+    _timer = Timer.periodic(const Duration(minutes: 5), (timer) {
+      _run();
     });
 
-    // Timer periódico
-    _timer = Timer.periodic(interval, (_) => _kick());
+    // Ouve mudanças na conectividade
+    _connectivity.onConnectivityChanged.listen((status) {
+      if (status != ConnectivityResult.none) {
+        debugPrint('[SyncEngine] Conectividade restaurada. Sincronizando...');
+        _run(); // Sincroniza ao voltar a ter internet
+      }
+    });
   }
 
-  Future<void> syncNow() => _kick();
+  Future<void> _run() async {
+    if (_isSyncing) {
+      debugPrint('[SyncEngine] Sincronização já está em andamento.');
+      return;
+    }
 
-  void stop() {
+    final connectivity = await _connectivity.checkConnectivity();
+    if (connectivity == ConnectivityResult.none) {
+      debugPrint('[SyncEngine] Sem internet. Sincronização adiada.');
+      return;
+    }
+
+    _isSyncing = true;
+    debugPrint('[SyncEngine] Iniciando ciclo de sincronização...');
+    try {
+      // ATUALIZAÇÃO: Sincroniza todas as entidades
+      // (A ordem pode ser importante, ex: Empresas primeiro)
+      await _empresasRepo.syncOnce();
+      await _funcionariosRepo.syncOnce();
+      await _medicoesRepo.syncOnce();
+
+      debugPrint('[SyncEngine] Ciclo de sincronização concluído com sucesso.');
+    } catch (e) {
+      debugPrint('[SyncCode] Erro no ciclo de sincronização: $e');
+    } finally {
+      _isSyncing = false;
+    }
+  }
+
+  void dispose() {
+    _isDisposed = true;
     _timer?.cancel();
     _timer = null;
-    _connSub?.cancel();
-    _connSub = null;
-    _started = false;
-  }
-
-  Future<void> _kick() async {
-    try {
-      await repo.syncOnce();
-    } catch (_) {
-      // silencioso: próxima rodada tenta de novo
-    }
+    debugPrint('[SyncEngine] Parado.');
   }
 }
